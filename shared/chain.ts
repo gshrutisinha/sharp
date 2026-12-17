@@ -167,3 +167,192 @@ export class SharpClient {
   get publicKey() {
     return this.keypair.publicKey;
   }
+
+  /** A TEE connection authenticated as this keypair: the only way to read its private accounts. */
+  async teeConn(): Promise<Connection> {
+    if (this.tee && Date.now() < this.teeExpiry - 60_000) return this.tee;
+    const cacheKey = `sharp-tee-${this.publicKey.toBase58()}`;
+    let auth: { token: string; expiresAt: number } | null = null;
+    try {
+      const c = this.store?.get(cacheKey);
+      if (c) auth = JSON.parse(c);
+    } catch {
+      auth = null;
+    }
+    const exp = (a: { expiresAt: number }) => (a.expiresAt > 1e12 ? a.expiresAt : a.expiresAt * 1000);
+    if (!auth || exp(auth) - Date.now() < 120_000) {
+      auth = await getAuthToken(TEE_ENDPOINT, this.publicKey, (m: Uint8Array) => Promise.resolve(nacl.sign.detached(m, this.keypair.secretKey)));
+      try {
+        this.store?.set(cacheKey, JSON.stringify(auth));
+      } catch {
+        /* storage unavailable */
+      }
+    }
+    this.tee = new Connection(`${TEE_ENDPOINT}?token=${auth.token}`, { wsEndpoint: `${TEE_WS}?token=${auth.token}`, commitment: "confirmed" });
+    this.teeExpiry = exp(auth);
+    return this.tee;
+  }
+
+  async sendBase(ixs: TransactionInstruction[]): Promise<string> {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { blockhash, lastValidBlockHeight } = await this.base.getLatestBlockhash("confirmed");
+      const tx = new Transaction().add(...ixs);
+      tx.feePayer = this.publicKey;
+      tx.recentBlockhash = blockhash;
+      tx.sign(this.keypair);
+      const raw = tx.serialize();
+      const sig = await this.base.sendRawTransaction(raw, { skipPreflight: true, maxRetries: 0 });
+      while ((await this.base.getBlockHeight("confirmed")) <= lastValidBlockHeight) {
+        const st = (await this.base.getSignatureStatus(sig)).value;
+        if (st?.err) throw new Error(`base tx failed ${JSON.stringify(st.err)} (${sig})`);
+        if (st && (st.confirmationStatus === "confirmed" || st.confirmationStatus === "finalized")) return sig;
+        await this.base.sendRawTransaction(raw, { skipPreflight: true, maxRetries: 0 }).catch(() => {});
+        await new Promise((res) => setTimeout(res, 1500));
+      }
+    }
+    throw new Error("base tx expired 3 times");
+  }
+
+  private async freshBlockhash(conn: Connection) {
+    if (!this.blockhash || Date.now() - this.blockhash.at > 10_000) {
+      const r = await conn.getLatestBlockhash();
+      this.blockhash = { hash: r.blockhash, at: Date.now() };
+    }
+    return this.blockhash.hash;
+  }
+
+  /** how often sendEr checks for confirmation; the Worker raises this to save outgoing requests */
+  pollMs = 30;
+
+  /** Sign and send without waiting for confirmation (keeper housekeeping: the next pass re-reads state). */
+  async sendErFast(ixs: TransactionInstruction[]): Promise<string> {
+    const conn = await this.teeConn();
+    const tx = new Transaction().add(...ixs);
+    tx.feePayer = this.publicKey;
+    tx.recentBlockhash = await this.freshBlockhash(conn);
+    tx.sign(this.keypair);
+    await conn.sendRawTransaction(tx.serialize(), { skipPreflight: true });
+    return bs58.encode(tx.signature!);
+  }
+
+  /** Send to the rollup and wait (ms) for it to land. Throws with the program's error. */
+  async sendEr(ixs: TransactionInstruction[]): Promise<{ sig: string; ms: number }> {
+    const conn = await this.teeConn();
+    const t0 = performance.now();
+    const tx = new Transaction().add(...ixs);
+    tx.feePayer = this.publicKey;
+    tx.recentBlockhash = await this.freshBlockhash(conn);
+    tx.sign(this.keypair);
+    const raw = tx.serialize();
+    const sig = bs58.encode(tx.signature!);
+    try {
+      await conn.sendRawTransaction(raw, { skipPreflight: true });
+    } catch (e: any) {
+      const m = String(e?.message ?? e);
+      if (/blockhash not found/i.test(m)) {
+        this.blockhash = null;
+        return this.sendEr(ixs);
+      }
+      if (!/already been processed/i.test(m)) throw e;
+    }
+    const deadline = Date.now() + 20_000;
+    let resendAt = Date.now() + 1500;
+    while (Date.now() < deadline) {
+      if (Date.now() > resendAt) {
+        resendAt = Date.now() + 1500;
+        void conn.sendRawTransaction(raw, { skipPreflight: true }).catch(() => {});
+      }
+      const st = (await conn.getSignatureStatus(sig)).value;
+      if (st) {
+        if (st.err) {
+          const t = await conn.getTransaction(sig, { maxSupportedTransactionVersion: 0 }).catch(() => null);
+          const logs = t?.meta?.logMessages ?? [];
+          const code = (st.err as any)?.InstructionError?.[1]?.Custom;
+          const known = (idl as any).errors?.find((e: any) => e.code === code)?.msg;
+          const msg = known ?? logs.map((l) => /Error Message: (.*)$/.exec(l)?.[1]).find(Boolean);
+          throw new Error(msg ? msg.replace(/\.$/, "") : `transaction failed ${JSON.stringify(st.err)} (${sig})`);
+        }
+        return { sig, ms: Math.round(performance.now() - t0) };
+      }
+      await new Promise((res) => setTimeout(res, this.pollMs));
+    }
+    throw new Error(`not confirmed: ${sig}`);
+  }
+
+  // ── reads ──
+  async fetchWallet(owner = this.publicKey): Promise<Wallet | null> {
+    const conn = await this.teeConn();
+    const info = await conn.getAccountInfo(walletPda(owner));
+    return info && info.data.length >= 2632 ? decodeWallet(info.data) : null;
+  }
+  /** Readable only by the keeper. */
+  async fetchBooks(markets: string[]): Promise<(Book | null)[]> {
+    const conn = await this.teeConn();
+    const out: (Book | null)[] = [];
+    for (let i = 0; i < markets.length; i += 50) {
+      const infos = await conn.getMultipleAccountsInfo(markets.slice(i, i + 50).map(bookPda));
+      out.push(...infos.map((x) => (x && x.data.length >= 5032 ? decodeBook(x.data) : null)));
+    }
+    return out;
+  }
+  async onWallet(cb: (w: Wallet) => void): Promise<() => void> {
+    const conn = await this.teeConn();
+    const id = conn.onAccountChange(walletPda(this.publicKey), (acc) => acc.data.length >= 2632 && cb(decodeWallet(acc.data)), { commitment: "processed" });
+    return () => void conn.removeAccountChangeListener(id).catch(() => {});
+  }
+
+  // ── instructions ──
+  initHubIx(prefund: number) {
+    return ix("init_hub", { prefund: new BN(prefund) }, [w(hubPda()), w(this.publicKey, true), r(SystemProgram.programId)]);
+  }
+  delegateHubIx() {
+    const hub = hubPda();
+    return ix("delegate_hub", {}, [
+      w(delegateBufferPdaFromDelegatedAccountAndOwnerProgram(hub, PROGRAM_ID)),
+      w(delegationRecordPdaFromDelegatedAccount(hub)),
+      w(delegationMetadataPdaFromDelegatedAccount(hub)),
+      w(hub),
+      r(this.publicKey, true),
+      r(TEE_VALIDATOR),
+      r(PROGRAM_ID),
+      r(DELEGATION_PROGRAM_ID),
+      r(SystemProgram.programId),
+    ]);
+  }
+  private sealedKeys(target: PublicKey) {
+    return [w(hubPda()), w(target), w(permissionPdaFromAccount(target)), w(this.publicKey, true), r(PERMISSION_PROGRAM_ID), w(EPHEMERAL_VAULT_ID), r(MAGIC_PROGRAM_ID)];
+  }
+  openBookIx(market: string, closeTs: number) {
+    return ix("open_book", { market, close_ts: new BN(closeTs) }, this.sealedKeys(bookPda(market)));
+  }
+  openWalletIx() {
+    return ix("open_wallet", {}, this.sealedKeys(walletPda(this.publicKey)));
+  }
+  refillIx() {
+    return ix("refill", {}, [w(walletPda(this.publicKey)), r(this.publicKey, true)]);
+  }
+  placeIx(market: string, side: number, price: number, shares: number, rest: boolean) {
+    return ix("place", { side, price, shares, rest }, [w(hubPda()), w(bookPda(market)), w(walletPda(this.publicKey)), r(this.publicKey, true)]);
+  }
+  cancelIx(market: string, orderId: number) {
+    return ix("cancel", { order_id: orderId }, [w(hubPda()), w(bookPda(market)), w(walletPda(this.publicKey)), r(this.publicKey, true)]);
+  }
+  syncIx(market: string, owner: PublicKey) {
+    return ix("sync", {}, [w(bookPda(market)), w(walletPda(owner)), r(this.publicKey, true)]);
+  }
+  payoutIx(market: string, owner: PublicKey) {
+    return ix("payout", {}, [w(bookPda(market)), w(walletPda(owner)), r(this.publicKey, true)]);
+  }
+  bindResultIx(market: string, resultKey: PublicKey) {
+    return ix("bind_result", { result_key: resultKey }, [w(bookPda(market)), r(this.publicKey, true)]);
+  }
+  settleIx(market: string, result: PublicKey) {
+    return ix("settle", {}, [w(bookPda(market)), r(result)]);
+  }
+  creditIx(amount: number) {
+    return ix("credit", { amount: new BN(amount) }, [w(walletPda(this.publicKey)), r(this.publicKey, true)]);
+  }
+  settleMirrorIx(market: string, outcome: number) {
+    return ix("settle_mirror", { outcome }, [w(bookPda(market)), r(this.publicKey, true)]);
+  }
+}

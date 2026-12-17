@@ -142,3 +142,97 @@ pub fn place(book: &mut Book, book_key: &[u8; 32], w: &mut Wallet, side: u8, pri
     };
     Ok(Placed { order_id, filled, cost, resting })
 }
+
+/// Copy fills that happened while this wallet's orders were resting into its bets.
+pub fn sync(book: &Book, book_key: &[u8; 32], w: &mut Wallet) {
+    for b in w.bets.iter_mut() {
+        if b.book != *book_key || b.status != BET_OPEN || b.order_id == 0 {
+            continue;
+        }
+        let o = book.orders.iter().find(|o| o.id == b.order_id && o.owner == w.owner);
+        // an order's slot is only reused once it is fully filled (cancels update the bet first)
+        let (now_filled, active) = match o {
+            Some(o) => ((b.shares - o.shares) + o.filled, o.active == 1),
+            None => (b.shares, false),
+        };
+        let now_filled = now_filled.min(b.shares);
+        if now_filled > b.filled {
+            let d = (now_filled - b.filled) as u64;
+            b.cost += d * b.price as u64;
+            w.locked = w.locked.saturating_sub(d * b.price as u64);
+            b.filled = now_filled;
+        }
+        if !active {
+            b.status = BET_FILLED;
+        }
+    }
+}
+
+/// Take a resting order off the book and give back what was not filled.
+pub fn cancel(book: &mut Book, book_key: &[u8; 32], w: &mut Wallet, order_id: u32) -> Result<u64> {
+    require!(book.status == OPEN, SharpError::MarketClosed);
+    sync(book, book_key, w);
+    let i = book
+        .orders
+        .iter()
+        .position(|o| o.id == order_id && o.owner == w.owner && o.active == 1)
+        .ok_or(SharpError::NoSuchOrder)?;
+    let o = book.orders[i];
+    let back = o.price as u64 * (o.shares - o.filled) as u64;
+    book.orders[i].active = 0;
+    book.escrow -= back;
+    w.balance += back;
+    w.locked = w.locked.saturating_sub(back);
+    for b in w.bets.iter_mut() {
+        if b.book == *book_key && b.order_id == order_id && b.status == BET_OPEN {
+            b.shares = b.filled;
+            b.status = if b.filled == 0 { BET_CANCELLED } else { BET_FILLED };
+        }
+    }
+    Ok(back)
+}
+
+/// After settlement: pay this wallet its winning shares and return anything still resting.
+/// Safe to call more than once.
+pub fn payout(book: &mut Book, book_key: &[u8; 32], w: &mut Wallet) -> Result<u64> {
+    require!(book.status == SETTLED, SharpError::NotSettled);
+    sync(book, book_key, w);
+    let mut credit: u64 = 0;
+    // unfilled remainders
+    for o in book.orders.iter_mut() {
+        if o.active == 1 && o.owner == w.owner {
+            let back = o.price as u64 * (o.shares - o.filled) as u64;
+            o.active = 0;
+            credit += back;
+            w.locked = w.locked.saturating_sub(back);
+        }
+    }
+    // winning shares
+    if let Some(p) = book.pos.iter_mut().find(|p| p.owner == w.owner) {
+        if p.paid == 0 {
+            p.paid = 1;
+            credit += ONE * if book.outcome == YES { p.yes } else { p.no };
+        }
+    }
+    book.escrow -= credit;
+    w.balance += credit;
+    for b in w.bets.iter_mut() {
+        if b.book != *book_key || !matches!(b.status, BET_OPEN | BET_FILLED) {
+            continue;
+        }
+        if b.filled == 0 {
+            b.status = BET_REFUNDED;
+        } else if b.side == book.outcome {
+            b.status = BET_WON;
+            b.payout = ONE * b.filled as u64;
+        } else {
+            b.status = BET_LOST;
+        }
+        b.shares = b.filled;
+    }
+    Ok(credit)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;

@@ -1,0 +1,12 @@
+node_modules/
+target/
+!target/idl/
+web/dist/
+scripts/.tmp/
+.DS_Store
+*.log
+.env
+brand/
+shared/routed.json
+shared/history.json
+video/

@@ -1,0 +1,26 @@
+{
+  "name": "sharp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:program": "cargo test -p sharp --lib",
+    "admin": "tsx scripts/admin.ts",
+    "e2e": "tsx scripts/e2e.ts",
+    "server": "tsx server/src/main.ts",
+    "dev": "cd web && vite --host 127.0.0.1 --port 5200"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@magicblock-labs/ephemeral-rollups-sdk": "^0.17.3",
+    "@solana/web3.js": "^1.99.0",
+    "bs58": "^6.0.0",
+    "buffer": "^6.0.3",
+    "tweetnacl": "^1.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "5.8",
+    "vite-plugin-node-polyfills": "^0.28.0"
+  }
+}

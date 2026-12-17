@@ -236,3 +236,121 @@ pub fn payout(book: &mut Book, book_key: &[u8; 32], w: &mut Wallet) -> Result<u6
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn book() -> Box<Book> {
+        let mut b: Box<Book> = Box::new(bytemuck::Zeroable::zeroed());
+        b.magic = BOOK_MAGIC;
+        b
+    }
+    fn wallet(id: u8, bal: u64) -> Box<Wallet> {
+        let mut w: Box<Wallet> = Box::new(bytemuck::Zeroable::zeroed());
+        w.magic = WALLET_MAGIC;
+        w.owner = [id; 32];
+        w.balance = bal;
+        w
+    }
+    const K: [u8; 32] = [9; 32];
+
+    #[test]
+    fn match_conserves_money() {
+        let mut b = book();
+        let mut a = wallet(1, 1000 * ONE);
+        let mut c = wallet(2, 1000 * ONE);
+        // A rests YES 208 @ 4.8c
+        let r = place(&mut b, &K, &mut a, YES, 48_000, 208, true, 1).unwrap();
+        assert_eq!((r.filled, r.resting), (0, 208));
+        // C buys NO 208 @ up to 96c: pays 95.2c
+        let r2 = place(&mut b, &K, &mut c, NO, 960_000, 208, true, 2).unwrap();
+        assert_eq!(r2.filled, 208);
+        assert_eq!(r2.cost, 952_000 * 208);
+        assert_eq!(c.balance, 1000 * ONE - 952_000 * 208);
+        assert_eq!(b.escrow, 208 * ONE);
+        sync(&b, &K, &mut a);
+        assert_eq!(a.bets[0].filled, 208);
+        assert_eq!(a.locked, 0);
+        b.status = SETTLED;
+        b.outcome = YES;
+        let pa = payout(&mut b, &K, &mut a).unwrap();
+        let pc = payout(&mut b, &K, &mut c).unwrap();
+        assert_eq!((pa, pc), (208 * ONE, 0));
+        assert_eq!(b.escrow, 0);
+        assert_eq!(a.balance + c.balance, 2000 * ONE);
+        assert_eq!(a.bets[0].status, BET_WON);
+        assert_eq!(c.bets[0].status, BET_LOST);
+        // idempotent
+        assert_eq!(payout(&mut b, &K, &mut a).unwrap(), 0);
+    }
+
+    #[test]
+    fn partial_fill_cancel_and_refund() {
+        let mut b = book();
+        let mut a = wallet(1, 100 * ONE);
+        let mut c = wallet(2, 100 * ONE);
+        place(&mut b, &K, &mut a, YES, 400_000, 100, true, 1).unwrap();
+        let r = place(&mut b, &K, &mut c, NO, 650_000, 30, false, 2).unwrap();
+        assert_eq!((r.filled, r.cost), (30, 600_000 * 30));
+        let back = cancel(&mut b, &K, &mut a, 1).unwrap();
+        assert_eq!(back, 400_000 * 70);
+        assert_eq!(a.bets[0].filled, 30);
+        assert_eq!(a.bets[0].status, BET_FILLED);
+        assert_eq!(a.locked, 0);
+        assert_eq!(b.escrow, 30 * ONE);
+        b.status = SETTLED;
+        b.outcome = NO;
+        payout(&mut b, &K, &mut a).unwrap();
+        payout(&mut b, &K, &mut c).unwrap();
+        assert_eq!(b.escrow, 0);
+        assert_eq!(a.balance + c.balance, 200 * ONE);
+        assert_eq!(c.balance, 100 * ONE - 600_000 * 30 + 30 * ONE);
+    }
+
+    #[test]
+    fn no_cross_no_fill_and_unfilled_refund_at_settle() {
+        let mut b = book();
+        let mut a = wallet(1, 100 * ONE);
+        let mut c = wallet(2, 100 * ONE);
+        place(&mut b, &K, &mut a, YES, 300_000, 10, true, 1).unwrap();
+        let r = place(&mut b, &K, &mut c, NO, 600_000, 10, true, 2).unwrap(); // 0.3 + 0.6 < 1
+        assert_eq!(r.filled, 0);
+        b.status = SETTLED;
+        b.outcome = YES;
+        payout(&mut b, &K, &mut a).unwrap();
+        payout(&mut b, &K, &mut c).unwrap();
+        assert_eq!(a.balance, 100 * ONE);
+        assert_eq!(c.balance, 100 * ONE);
+        assert_eq!(a.bets[0].status, BET_REFUNDED);
+        assert_eq!(b.escrow, 0);
+    }
+
+    #[test]
+    fn best_price_first_and_no_self_match() {
+        let mut b = book();
+        let mut m1 = wallet(1, 100 * ONE);
+        let mut m2 = wallet(2, 100 * ONE);
+        let mut t = wallet(3, 100 * ONE);
+        place(&mut b, &K, &mut m1, NO, 900_000, 5, true, 1).unwrap();
+        // own order is skipped
+        assert!(place(&mut b, &K, &mut m1, YES, 200_000, 1, false, 3).is_err());
+        place(&mut b, &K, &mut m2, NO, 940_000, 5, true, 2).unwrap();
+        let r = place(&mut b, &K, &mut t, YES, 100_000, 7, false, 4).unwrap();
+        // 5 @ 6c from m2 (best), 2 @ 10c from m1
+        assert_eq!(r.filled, 7);
+        assert_eq!(r.cost, 60_000 * 5 + 100_000 * 2);
+    }
+}
+
+#[cfg(test)]
+mod layout {
+    use crate::state::*;
+    #[test]
+    fn sizes_match_the_ts_decoder() {
+        assert_eq!(BOOK_LEN, 5032);
+        assert_eq!(WALLET_LEN, 2632);
+        assert_eq!(core::mem::size_of::<Order>(), 56);
+        assert_eq!(core::mem::size_of::<Position>(), 56);
+        assert_eq!(core::mem::size_of::<Bet>(), 80);
+        assert_eq!(core::mem::offset_of!(Book, orders), 104);
+        assert_eq!(core::mem::offset_of!(Book, pos), 2344);
+        assert_eq!(core::mem::offset_of!(Wallet, bets), 72);
+    }
+}

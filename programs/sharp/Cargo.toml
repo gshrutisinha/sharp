@@ -1,0 +1,30 @@
+[package]
+name = "sharp"
+version = "0.1.0"
+description = "SHARP: a prediction-market order book that matches bets privately inside a MagicBlock Private Ephemeral Rollup"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "sharp"
+
+[features]
+default = ["custom-panic"]
+mainnet = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "1.0.2"
+ephemeral-rollups-sdk = { version = "0.17.3", features = ["anchor", "access-control"] }
+bytemuck = { version = "1.16", features = ["derive", "min_const_generics"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

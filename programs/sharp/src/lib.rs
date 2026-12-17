@@ -159,3 +159,97 @@ pub mod sharp {
         b.status = SETTLED;
         Ok(())
     }
+
+    /// Create the caller's private wallet. Devnet: starts with $1,000 of test money.
+    pub fn open_wallet<'info>(ctx: Context<'info, Sealed<'info>>) -> Result<()> {
+        let owner = ctx.accounts.signer.key();
+        let bump = expect_pda(&ctx.accounts.target, &[WALLET_SEED, owner.as_ref()])?;
+        let fresh = create_sealed(&ctx, &[WALLET_SEED, owner.as_ref(), &[bump]], WALLET_LEN as u32, owner)?;
+        if fresh {
+            let target = ctx.accounts.target.to_account_info();
+            let mut data = target.try_borrow_mut_data()?;
+            let w: &mut Wallet = bytemuck::from_bytes_mut(&mut data[..WALLET_LEN]);
+            w.magic = WALLET_MAGIC;
+            w.owner = owner.to_bytes();
+            #[cfg(not(feature = "mainnet"))]
+            {
+                w.balance = STARTING_BALANCE;
+                w.deposited = STARTING_BALANCE;
+            }
+            ctx.accounts.hub.load_mut()?.wallets += 1;
+        }
+        Ok(())
+    }
+
+    /// Devnet: top an empty wallet back up to $1,000 of test money.
+    pub fn refill(ctx: Context<UserWallet>) -> Result<()> {
+        require!(!cfg!(feature = "mainnet"), SharpError::NoRefill);
+        let ai = ctx.accounts.wallet.to_account_info();
+        let mut data = ai.try_borrow_mut_data()?;
+        let w = wallet_mut(&ai, &mut data)?;
+        require_keys_eq!(Pubkey::new_from_array(w.owner), ctx.accounts.owner.key(), SharpError::BadAccount);
+        require!(w.balance + w.locked < 5 * ONE && w.refills < 50, SharpError::NoRefill);
+        w.balance += STARTING_BALANCE;
+        w.deposited += STARTING_BALANCE;
+        w.refills += 1;
+        Ok(())
+    }
+
+    /// Bet: buy `shares` of `side` (1 YES, 2 NO) at no more than `price` micro-dollars each.
+    /// Matches the best opposite orders first; the rest rests if `rest`, else is refunded.
+    pub fn place(ctx: Context<Trade>, side: u8, price: u32, shares: u32, rest: bool) -> Result<()> {
+        let now = Clock::get()?.unix_timestamp;
+        let bk = ctx.accounts.book.key().to_bytes();
+        let (bai, wai) = (ctx.accounts.book.to_account_info(), ctx.accounts.wallet.to_account_info());
+        let (mut bd, mut wd) = (bai.try_borrow_mut_data()?, wai.try_borrow_mut_data()?);
+        let b = book_mut(&bai, &mut bd)?;
+        let w = wallet_mut(&wai, &mut wd)?;
+        require_keys_eq!(Pubkey::new_from_array(w.owner), ctx.accounts.owner.key(), SharpError::BadAccount);
+        let r = engine::place(b, &bk, w, side, price, shares, rest, now)?;
+        let mut hub = ctx.accounts.hub.load_mut()?;
+        hub.bets += 1;
+        hub.matched += r.filled as u64;
+        Ok(())
+    }
+
+    pub fn cancel(ctx: Context<Trade>, order_id: u32) -> Result<()> {
+        let bk = ctx.accounts.book.key().to_bytes();
+        let (bai, wai) = (ctx.accounts.book.to_account_info(), ctx.accounts.wallet.to_account_info());
+        let (mut bd, mut wd) = (bai.try_borrow_mut_data()?, wai.try_borrow_mut_data()?);
+        let b = book_mut(&bai, &mut bd)?;
+        let w = wallet_mut(&wai, &mut wd)?;
+        require_keys_eq!(Pubkey::new_from_array(w.owner), ctx.accounts.owner.key(), SharpError::BadAccount);
+        engine::cancel(b, &bk, w, order_id)?;
+        Ok(())
+    }
+
+    /// Bring a wallet's resting bets up to date with fills. Anyone may call it.
+    pub fn sync(ctx: Context<Crank>) -> Result<()> {
+        let bk = ctx.accounts.book.key().to_bytes();
+        let (bai, wai) = (ctx.accounts.book.to_account_info(), ctx.accounts.wallet.to_account_info());
+        let (mut bd, mut wd) = (bai.try_borrow_mut_data()?, wai.try_borrow_mut_data()?);
+        let b = book_mut(&bai, &mut bd)?;
+        let w = wallet_mut(&wai, &mut wd)?;
+        engine::sync(b, &bk, w);
+        Ok(())
+    }
+
+    /// Pay a wallet out of a settled book. Anyone may call it; paying twice pays nothing.
+    pub fn payout(ctx: Context<Crank>) -> Result<()> {
+        let bk = ctx.accounts.book.key().to_bytes();
+        let (bai, wai) = (ctx.accounts.book.to_account_info(), ctx.accounts.wallet.to_account_info());
+        let (mut bd, mut wd) = (bai.try_borrow_mut_data()?, wai.try_borrow_mut_data()?);
+        let b = book_mut(&bai, &mut bd)?;
+        let w = wallet_mut(&wai, &mut wd)?;
+        engine::payout(b, &bk, w)?;
+        Ok(())
+    }
+}
+
+// ── helpers ───────────────────────────────────────────────────────
+
+pub fn expect_pda(target: &AccountInfo, seeds: &[&[u8]]) -> Result<u8> {
+    let (key, bump) = Pubkey::find_program_address(seeds, &crate::ID);
+    require_keys_eq!(*target.key, key, SharpError::BadAccount);
+    Ok(bump)
+}

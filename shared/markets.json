@@ -1,0 +1,1479 @@
+{
+ "builtAt": "2026-12-18T13:33:38.706Z",
+ "markets": [
+  {
+   "id": "nba-uta-bos-1218",
+   "group": "NBA",
+   "question": "Jazz beat the Celtics?",
+   "yes": "Jazz",
+   "no": "Celtics",
+   "closesAt": 1797640200,
+   "poly": {
+    "eventId": "POLY-1504554",
+    "yes": "POLY-7570996-0",
+    "no": "POLY-7570996-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC18UTABOS",
+    "yes": "KXNBAGAME-26DEC18UTABOS-UTA",
+    "no": "KXNBAGAME-26DEC18UTABOS-BOS"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-chi-sas-1218",
+   "group": "NBA",
+   "question": "Bulls beat the Spurs?",
+   "yes": "Bulls",
+   "no": "Spurs",
+   "closesAt": 1797642000,
+   "poly": {
+    "eventId": "POLY-1504565",
+    "yes": "POLY-7571037-0",
+    "no": "POLY-7571037-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC18CHISAS",
+    "yes": "KXNBAGAME-26DEC18CHISAS-CHI",
+    "no": "KXNBAGAME-26DEC18CHISAS-SAS"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-okc-cha-1218",
+   "group": "NBA",
+   "question": "Thunder beat the Hornets?",
+   "yes": "Thunder",
+   "no": "Hornets",
+   "closesAt": 1797638400,
+   "poly": {
+    "eventId": "POLY-1504550",
+    "yes": "POLY-7570980-0",
+    "no": "POLY-7570980-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC18OKCCHA",
+    "yes": "KXNBAGAME-26DEC18OKCCHA-OKC",
+    "no": "KXNBAGAME-26DEC18OKCCHA-CHA"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-lal-min-1218",
+   "group": "NBA",
+   "question": "Lakers beat the Timberwolves?",
+   "yes": "Lakers",
+   "no": "Timberwolves",
+   "closesAt": 1797642000,
+   "poly": {
+    "eventId": "POLY-1504562",
+    "yes": "POLY-7571024-0",
+    "no": "POLY-7571024-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC18LALMIN",
+    "yes": "KXNBAGAME-26DEC18LALMIN-LAL",
+    "no": "KXNBAGAME-26DEC18LALMIN-MIN"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-lac-mia-1218",
+   "group": "NBA",
+   "question": "Clippers beat the Heat?",
+   "yes": "Clippers",
+   "no": "Heat",
+   "closesAt": 1797638400,
+   "poly": {
+    "eventId": "POLY-1504551",
+    "yes": "POLY-7570983-0",
+    "no": "POLY-7570983-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC18LACMIA",
+    "yes": "KXNBAGAME-26DEC18LACMIA-LAC",
+    "no": "KXNBAGAME-26DEC18LACMIA-MIA"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-orl-bkn-1218",
+   "group": "NBA",
+   "question": "Magic beat the Nets?",
+   "yes": "Magic",
+   "no": "Nets",
+   "closesAt": 1797640200,
+   "poly": {
+    "eventId": "POLY-1504555",
+    "yes": "POLY-7570997-0",
+    "no": "POLY-7570997-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC18ORLBKN",
+    "yes": "KXNBAGAME-26DEC18ORLBKN-ORL",
+    "no": "KXNBAGAME-26DEC18ORLBKN-BKN"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-gsw-tor-1218",
+   "group": "NBA",
+   "question": "Warriors beat the Raptors?",
+   "yes": "Warriors",
+   "no": "Raptors",
+   "closesAt": 1797640200,
+   "poly": {
+    "eventId": "POLY-1504558",
+    "yes": "POLY-7571010-0",
+    "no": "POLY-7571010-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC18GSWTOR",
+    "yes": "KXNBAGAME-26DEC18GSWTOR-GSW",
+    "no": "KXNBAGAME-26DEC18GSWTOR-TOR"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-cle-det-1218",
+   "group": "NBA",
+   "question": "Cavaliers beat the Pistons?",
+   "yes": "Cavaliers",
+   "no": "Pistons",
+   "closesAt": 1797640200,
+   "poly": {
+    "eventId": "POLY-1504557",
+    "yes": "POLY-7571006-0",
+    "no": "POLY-7571006-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC18CLEDET",
+    "yes": "KXNBAGAME-26DEC18CLEDET-CLE",
+    "no": "KXNBAGAME-26DEC18CLEDET-DET"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-nyk-was-1218",
+   "group": "NBA",
+   "question": "Knicks beat the Wizards?",
+   "yes": "Knicks",
+   "no": "Wizards",
+   "closesAt": 1797638400,
+   "poly": {
+    "eventId": "POLY-1504553",
+    "yes": "POLY-7570988-0",
+    "no": "POLY-7570988-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC18NYKWAS",
+    "yes": "KXNBAGAME-26DEC18NYKWAS-NYK",
+    "no": "KXNBAGAME-26DEC18NYKWAS-WAS"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-hou-mem-1218",
+   "group": "NBA",
+   "question": "Rockets beat the Grizzlies?",
+   "yes": "Rockets",
+   "no": "Grizzlies",
+   "closesAt": 1797642000,
+   "poly": {
+    "eventId": "POLY-1504560",
+    "yes": "POLY-7571014-0",
+    "no": "POLY-7571014-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC18HOUMEM",
+    "yes": "KXNBAGAME-26DEC18HOUMEM-HOU",
+    "no": "KXNBAGAME-26DEC18HOUMEM-MEM"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-phx-mil-1218",
+   "group": "NBA",
+   "question": "Suns beat the Bucks?",
+   "yes": "Suns",
+   "no": "Bucks",
+   "closesAt": 1797642000,
+   "poly": {
+    "eventId": "POLY-1504561",
+    "yes": "POLY-7571022-0",
+    "no": "POLY-7571022-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC18PHXMIL",
+    "yes": "KXNBAGAME-26DEC18PHXMIL-PHX",
+    "no": "KXNBAGAME-26DEC18PHXMIL-MIL"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-sac-nop-1218",
+   "group": "NBA",
+   "question": "Kings beat the Pelicans?",
+   "yes": "Kings",
+   "no": "Pelicans",
+   "closesAt": 1797642000,
+   "poly": {
+    "eventId": "POLY-1504564",
+    "yes": "POLY-7571030-0",
+    "no": "POLY-7571030-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC18SACNOP",
+    "yes": "KXNBAGAME-26DEC18SACNOP-SAC",
+    "no": "KXNBAGAME-26DEC18SACNOP-NOP"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-lal-den-1219",
+   "group": "NBA",
+   "question": "Lakers beat the Nuggets?",
+   "yes": "Lakers",
+   "no": "Nuggets",
+   "closesAt": 1797732000,
+   "poly": {
+    "eventId": "POLY-1509917",
+    "yes": "POLY-7597024-0",
+    "no": "POLY-7597024-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC19LALDEN",
+    "yes": "KXNBAGAME-26DEC19LALDEN-LAL",
+    "no": "KXNBAGAME-26DEC19LALDEN-DEN"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-por-cha-1219",
+   "group": "NBA",
+   "question": "Trail Blazers beat the Hornets?",
+   "yes": "Trail Blazers",
+   "no": "Hornets",
+   "closesAt": 1797721200,
+   "poly": {
+    "eventId": "POLY-1509913",
+    "yes": "POLY-7597009-0",
+    "no": "POLY-7597009-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC19PORCHA",
+    "yes": "KXNBAGAME-26DEC19PORCHA-POR",
+    "no": "KXNBAGAME-26DEC19PORCHA-CHA"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-ind-lac-1220",
+   "group": "NBA",
+   "question": "Pacers beat the Clippers?",
+   "yes": "Pacers",
+   "no": "Clippers",
+   "closesAt": 1797822000,
+   "poly": {
+    "eventId": "POLY-1515480",
+    "yes": "POLY-7626552-0",
+    "no": "POLY-7626552-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC20INDLAC",
+    "yes": "KXNBAGAME-26DEC20INDLAC-IND",
+    "no": "KXNBAGAME-26DEC20INDLAC-LAC"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-mil-sas-1221",
+   "group": "NBA",
+   "question": "Bucks beat the Spurs?",
+   "yes": "Bucks",
+   "no": "Spurs",
+   "closesAt": 1797901200,
+   "poly": {
+    "eventId": "POLY-1521186",
+    "yes": "POLY-7651726-0",
+    "no": "POLY-7651726-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC21MILSAS",
+    "yes": "KXNBAGAME-26DEC21MILSAS-MIL",
+    "no": "KXNBAGAME-26DEC21MILSAS-SAS"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-orl-atl-1219",
+   "group": "NBA",
+   "question": "Magic beat the Hawks?",
+   "yes": "Magic",
+   "no": "Hawks",
+   "closesAt": 1797724800,
+   "poly": {
+    "eventId": "POLY-1509914",
+    "yes": "POLY-7597011-0",
+    "no": "POLY-7597011-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC19ORLATL",
+    "yes": "KXNBAGAME-26DEC19ORLATL-ORL",
+    "no": "KXNBAGAME-26DEC19ORLATL-ATL"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-phx-mem-1220",
+   "group": "NBA",
+   "question": "Suns beat the Grizzlies?",
+   "yes": "Suns",
+   "no": "Grizzlies",
+   "closesAt": 1797800400,
+   "poly": {
+    "eventId": "POLY-1515471",
+    "yes": "POLY-7626516-0",
+    "no": "POLY-7626516-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC20PHXMEM",
+    "yes": "KXNBAGAME-26DEC20PHXMEM-PHX",
+    "no": "KXNBAGAME-26DEC20PHXMEM-MEM"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-was-bkn-1220",
+   "group": "NBA",
+   "question": "Wizards beat the Nets?",
+   "yes": "Wizards",
+   "no": "Nets",
+   "closesAt": 1797796800,
+   "poly": {
+    "eventId": "POLY-1515468",
+    "yes": "POLY-7626509-0",
+    "no": "POLY-7626509-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC20WASBKN",
+    "yes": "KXNBAGAME-26DEC20WASBKN-WAS",
+    "no": "KXNBAGAME-26DEC20WASBKN-BKN"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-sas-nop-1220",
+   "group": "NBA",
+   "question": "Spurs beat the Pelicans?",
+   "yes": "Spurs",
+   "no": "Pelicans",
+   "closesAt": 1797811200,
+   "poly": {
+    "eventId": "POLY-1515476",
+    "yes": "POLY-7626538-0",
+    "no": "POLY-7626538-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC20SASNOP",
+    "yes": "KXNBAGAME-26DEC20SASNOP-SAS",
+    "no": "KXNBAGAME-26DEC20SASNOP-NOP"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-gsw-mil-1220",
+   "group": "NBA",
+   "question": "Warriors beat the Bucks?",
+   "yes": "Warriors",
+   "no": "Bucks",
+   "closesAt": 1797814800,
+   "poly": {
+    "eventId": "POLY-1515479",
+    "yes": "POLY-7626544-0",
+    "no": "POLY-7626544-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC20GSWMIL",
+    "yes": "KXNBAGAME-26DEC20GSWMIL-GSW",
+    "no": "KXNBAGAME-26DEC20GSWMIL-MIL"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-chi-dal-1219",
+   "group": "NBA",
+   "question": "Bulls beat the Mavericks?",
+   "yes": "Bulls",
+   "no": "Mavericks",
+   "closesAt": 1797728400,
+   "poly": {
+    "eventId": "POLY-1509916",
+    "yes": "POLY-7597015-0",
+    "no": "POLY-7597015-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC19CHIDAL",
+    "yes": "KXNBAGAME-26DEC19CHIDAL-CHI",
+    "no": "KXNBAGAME-26DEC19CHIDAL-DAL"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-okc-atl-1220",
+   "group": "NBA",
+   "question": "Thunder beat the Hawks?",
+   "yes": "Thunder",
+   "no": "Hawks",
+   "closesAt": 1797811200,
+   "poly": {
+    "eventId": "POLY-1515475",
+    "yes": "POLY-7626531-0",
+    "no": "POLY-7626531-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC20OKCATL",
+    "yes": "KXNBAGAME-26DEC20OKCATL-OKC",
+    "no": "KXNBAGAME-26DEC20OKCATL-ATL"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-dal-gsw-1222",
+   "group": "NBA",
+   "question": "Mavericks beat the Warriors?",
+   "yes": "Mavericks",
+   "no": "Warriors",
+   "closesAt": 1797996600,
+   "poly": {
+    "eventId": "POLY-1526924",
+    "yes": "POLY-7674175-0",
+    "no": "POLY-7674175-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC22DALGSW",
+    "yes": "KXNBAGAME-26DEC22DALGSW-DAL",
+    "no": "KXNBAGAME-26DEC22DALGSW-GSW"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-mem-nop-1221",
+   "group": "NBA",
+   "question": "Grizzlies beat the Pelicans?",
+   "yes": "Grizzlies",
+   "no": "Pelicans",
+   "closesAt": 1797901200,
+   "poly": {
+    "eventId": "POLY-1521184",
+    "yes": "POLY-7651718-0",
+    "no": "POLY-7651718-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC21MEMNOP",
+    "yes": "KXNBAGAME-26DEC21MEMNOP-MEM",
+    "no": "KXNBAGAME-26DEC21MEMNOP-NOP"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-den-lac-1221",
+   "group": "NBA",
+   "question": "Nuggets beat the Clippers?",
+   "yes": "Nuggets",
+   "no": "Clippers",
+   "closesAt": 1797910200,
+   "poly": {
+    "eventId": "POLY-1521188",
+    "yes": "POLY-7651732-0",
+    "no": "POLY-7651732-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC21DENLAC",
+    "yes": "KXNBAGAME-26DEC21DENLAC-DEN",
+    "no": "KXNBAGAME-26DEC21DENLAC-LAC"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-chi-mia-1221",
+   "group": "NBA",
+   "question": "Bulls beat the Heat?",
+   "yes": "Bulls",
+   "no": "Heat",
+   "closesAt": 1797899400,
+   "poly": {
+    "eventId": "POLY-1521182",
+    "yes": "POLY-7651713-0",
+    "no": "POLY-7651713-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC21CHIMIA",
+    "yes": "KXNBAGAME-26DEC21CHIMIA-CHI",
+    "no": "KXNBAGAME-26DEC21CHIMIA-MIA"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-uta-cle-1220",
+   "group": "NBA",
+   "question": "Jazz beat the Cavaliers?",
+   "yes": "Jazz",
+   "no": "Cavaliers",
+   "closesAt": 1797807600,
+   "poly": {
+    "eventId": "POLY-1515472",
+    "yes": "POLY-7626524-0",
+    "no": "POLY-7626524-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC20UTACLE",
+    "yes": "KXNBAGAME-26DEC20UTACLE-UTA",
+    "no": "KXNBAGAME-26DEC20UTACLE-CLE"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-hou-tor-1220",
+   "group": "NBA",
+   "question": "Rockets beat the Raptors?",
+   "yes": "Rockets",
+   "no": "Raptors",
+   "closesAt": 1797798600,
+   "poly": {
+    "eventId": "POLY-1515469",
+    "yes": "POLY-7626511-0",
+    "no": "POLY-7626511-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC20HOUTOR",
+    "yes": "KXNBAGAME-26DEC20HOUTOR-HOU",
+    "no": "KXNBAGAME-26DEC20HOUTOR-TOR"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-phx-min-1221",
+   "group": "NBA",
+   "question": "Suns beat the Timberwolves?",
+   "yes": "Suns",
+   "no": "Timberwolves",
+   "closesAt": 1797901200,
+   "poly": {
+    "eventId": "POLY-1521183",
+    "yes": "POLY-7651717-0",
+    "no": "POLY-7651717-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC21PHXMIN",
+    "yes": "KXNBAGAME-26DEC21PHXMIN-PHX",
+    "no": "KXNBAGAME-26DEC21PHXMIN-MIN"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-por-bkn-1221",
+   "group": "NBA",
+   "question": "Trail Blazers beat the Nets?",
+   "yes": "Trail Blazers",
+   "no": "Nets",
+   "closesAt": 1797899400,
+   "poly": {
+    "eventId": "POLY-1521180",
+    "yes": "POLY-7651705-0",
+    "no": "POLY-7651705-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC21PORBKN",
+    "yes": "KXNBAGAME-26DEC21PORBKN-POR",
+    "no": "KXNBAGAME-26DEC21PORBKN-BKN"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-sac-mia-1220",
+   "group": "NBA",
+   "question": "Kings beat the Heat?",
+   "yes": "Kings",
+   "no": "Heat",
+   "closesAt": 1797807600,
+   "poly": {
+    "eventId": "POLY-1515473",
+    "yes": "POLY-7626525-0",
+    "no": "POLY-7626525-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC20SACMIA",
+    "yes": "KXNBAGAME-26DEC20SACMIA-SAC",
+    "no": "KXNBAGAME-26DEC20SACMIA-MIA"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-det-bos-1220",
+   "group": "NBA",
+   "question": "Pistons beat the Celtics?",
+   "yes": "Pistons",
+   "no": "Celtics",
+   "closesAt": 1797814800,
+   "poly": {
+    "eventId": "POLY-1515477",
+    "yes": "POLY-7626539-0",
+    "no": "POLY-7626539-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC20DETBOS",
+    "yes": "KXNBAGAME-26DEC20DETBOS-DET",
+    "no": "KXNBAGAME-26DEC20DETBOS-BOS"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-ind-lal-1221",
+   "group": "NBA",
+   "question": "Pacers beat the Lakers?",
+   "yes": "Pacers",
+   "no": "Lakers",
+   "closesAt": 1797908400,
+   "poly": {
+    "eventId": "POLY-1521187",
+    "yes": "POLY-7651731-0",
+    "no": "POLY-7651731-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC21INDLAL",
+    "yes": "KXNBAGAME-26DEC21INDLAL-IND",
+    "no": "KXNBAGAME-26DEC21INDLAL-LAL"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-sac-orl-1221",
+   "group": "NBA",
+   "question": "Kings beat the Magic?",
+   "yes": "Kings",
+   "no": "Magic",
+   "closesAt": 1797897600,
+   "poly": {
+    "eventId": "POLY-1521179",
+    "yes": "POLY-7651703-0",
+    "no": "POLY-7651703-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC21SACORL",
+    "yes": "KXNBAGAME-26DEC21SACORL-SAC",
+    "no": "KXNBAGAME-26DEC21SACORL-ORL"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-nyk-cle-1221",
+   "group": "NBA",
+   "question": "Knicks beat the Cavaliers?",
+   "yes": "Knicks",
+   "no": "Cavaliers",
+   "closesAt": 1797897600,
+   "poly": {
+    "eventId": "POLY-1521178",
+    "yes": "POLY-7651698-0",
+    "no": "POLY-7651698-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC21NYKCLE",
+    "yes": "KXNBAGAME-26DEC21NYKCLE-NYK",
+    "no": "KXNBAGAME-26DEC21NYKCLE-CLE"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nba-phi-cha-1221",
+   "group": "NBA",
+   "question": "76ers beat the Hornets?",
+   "yes": "76ers",
+   "no": "Hornets",
+   "closesAt": 1797897600,
+   "poly": {
+    "eventId": "POLY-1521176",
+    "yes": "POLY-7651691-0",
+    "no": "POLY-7651691-1"
+   },
+   "kalshi": {
+    "event": "KXNBAGAME-26DEC21PHICHA",
+    "yes": "KXNBAGAME-26DEC21PHICHA-PHI",
+    "no": "KXNBAGAME-26DEC21PHICHA-CHA"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png"
+  },
+  {
+   "id": "nfl-sea-phi-1219",
+   "group": "NFL",
+   "question": "Seattle Seahawks beat the Philadelphia Eagles?",
+   "yes": "Seattle Seahawks",
+   "no": "Philadelphia Eagles",
+   "closesAt": 1797717600,
+   "poly": {
+    "eventId": "POLY-1509924",
+    "yes": "POLY-7597093-0",
+    "no": "POLY-7597093-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC19SEAPHI",
+    "yes": "KXNFLGAME-26DEC19SEAPHI-SEA",
+    "no": "KXNFLGAME-26DEC19SEAPHI-PHI"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-bal-pit-1220",
+   "group": "NFL",
+   "question": "Baltimore Ravens beat the Pittsburgh Steelers?",
+   "yes": "Baltimore Ravens",
+   "no": "Pittsburgh Steelers",
+   "closesAt": 1797789600,
+   "poly": {
+    "eventId": "POLY-1515491",
+    "yes": "POLY-7626623-0",
+    "no": "POLY-7626623-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC20BALPIT",
+    "yes": "KXNFLGAME-26DEC20BALPIT-BAL",
+    "no": "KXNFLGAME-26DEC20BALPIT-PIT"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-den-lv-1220",
+   "group": "NFL",
+   "question": "Denver Broncos beat the Las Vegas Raiders?",
+   "yes": "Denver Broncos",
+   "no": "Las Vegas Raiders",
+   "closesAt": 1797801900,
+   "poly": {
+    "eventId": "POLY-1515499",
+    "yes": "POLY-7626650-0",
+    "no": "POLY-7626650-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC20DENLV",
+    "yes": "KXNFLGAME-26DEC20DENLV-DEN",
+    "no": "KXNFLGAME-26DEC20DENLV-LV"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-chi-buf-1219",
+   "group": "NFL",
+   "question": "Chicago Bears beat the Buffalo Bills?",
+   "yes": "Chicago Bears",
+   "no": "Buffalo Bills",
+   "closesAt": 1797729600,
+   "poly": {
+    "eventId": "POLY-1509925",
+    "yes": "POLY-7597094-0",
+    "no": "POLY-7597094-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC19CHIBUF",
+    "yes": "KXNFLGAME-26DEC19CHIBUF-CHI",
+    "no": "KXNFLGAME-26DEC19CHIBUF-BUF"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-jax-hou-1220",
+   "group": "NFL",
+   "question": "Jacksonville Jaguars beat the Houston Texans?",
+   "yes": "Jacksonville Jaguars",
+   "no": "Houston Texans",
+   "closesAt": 1797789600,
+   "poly": {
+    "eventId": "POLY-1515486",
+    "yes": "POLY-7626608-0",
+    "no": "POLY-7626608-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC20JACHOU",
+    "yes": "KXNFLGAME-26DEC20JACHOU-JAC",
+    "no": "KXNFLGAME-26DEC20JACHOU-HOU"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-cle-nyg-1220",
+   "group": "NFL",
+   "question": "Cleveland Browns beat the New York Giants?",
+   "yes": "Cleveland Browns",
+   "no": "New York Giants",
+   "closesAt": 1797789600,
+   "poly": {
+    "eventId": "POLY-1515493",
+    "yes": "POLY-7626628-0",
+    "no": "POLY-7626628-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC20CLENYG",
+    "yes": "KXNFLGAME-26DEC20CLENYG-CLE",
+    "no": "KXNFLGAME-26DEC20CLENYG-NYG"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-dal-la-1220",
+   "group": "NFL",
+   "question": "Dallas Cowboys beat the Los Angeles Rams?",
+   "yes": "Dallas Cowboys",
+   "no": "Los Angeles Rams",
+   "closesAt": 1797801900,
+   "poly": {
+    "eventId": "POLY-1515498",
+    "yes": "POLY-7626643-0",
+    "no": "POLY-7626643-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC20DALLAR",
+    "yes": "KXNFLGAME-26DEC20DALLAR-DAL",
+    "no": "KXNFLGAME-26DEC20DALLAR-LAR"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-mia-gb-1220",
+   "group": "NFL",
+   "question": "Miami Dolphins beat the Green Bay Packers?",
+   "yes": "Miami Dolphins",
+   "no": "Green Bay Packers",
+   "closesAt": 1797789600,
+   "poly": {
+    "eventId": "POLY-1515495",
+    "yes": "POLY-7626637-0",
+    "no": "POLY-7626637-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC20MIAGB",
+    "yes": "KXNFLGAME-26DEC20MIAGB-MIA",
+    "no": "KXNFLGAME-26DEC20MIAGB-GB"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-cin-car-1220",
+   "group": "NFL",
+   "question": "Cincinnati Bengals beat the Carolina Panthers?",
+   "yes": "Cincinnati Bengals",
+   "no": "Carolina Panthers",
+   "closesAt": 1797789600,
+   "poly": {
+    "eventId": "POLY-1515488",
+    "yes": "POLY-7626611-0",
+    "no": "POLY-7626611-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC20CINCAR",
+    "yes": "KXNFLGAME-26DEC20CINCAR-CIN",
+    "no": "KXNFLGAME-26DEC20CINCAR-CAR"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-ne-kc-1221",
+   "group": "NFL",
+   "question": "New England Patriots beat the Kansas City Chiefs?",
+   "yes": "New England Patriots",
+   "no": "Kansas City Chiefs",
+   "closesAt": 1797902100,
+   "poly": {
+    "eventId": "POLY-1521194",
+    "yes": "POLY-7651786-0",
+    "no": "POLY-7651786-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC21NEKC",
+    "yes": "KXNFLGAME-26DEC21NEKC-NE",
+    "no": "KXNFLGAME-26DEC21NEKC-KC"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-det-min-1220",
+   "group": "NFL",
+   "question": "Detroit Lions beat the Minnesota Vikings?",
+   "yes": "Detroit Lions",
+   "no": "Minnesota Vikings",
+   "closesAt": 1797816000,
+   "poly": {
+    "eventId": "POLY-1515500",
+    "yes": "POLY-7626652-0",
+    "no": "POLY-7626652-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC20DETMIN",
+    "yes": "KXNFLGAME-26DEC20DETMIN-DET",
+    "no": "KXNFLGAME-26DEC20DETMIN-MIN"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-nyj-ari-1220",
+   "group": "NFL",
+   "question": "New York Jets beat the Arizona Cardinals?",
+   "yes": "New York Jets",
+   "no": "Arizona Cardinals",
+   "closesAt": 1797800700,
+   "poly": {
+    "eventId": "POLY-1515496",
+    "yes": "POLY-7626638-0",
+    "no": "POLY-7626638-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC20NYJARI",
+    "yes": "KXNFLGAME-26DEC20NYJARI-NYJ",
+    "no": "KXNFLGAME-26DEC20NYJARI-ARI"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-ind-ten-1220",
+   "group": "NFL",
+   "question": "Indianapolis Colts beat the Tennessee Titans?",
+   "yes": "Indianapolis Colts",
+   "no": "Tennessee Titans",
+   "closesAt": 1797789600,
+   "poly": {
+    "eventId": "POLY-1515494",
+    "yes": "POLY-7626634-0",
+    "no": "POLY-7626634-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC20INDTEN",
+    "yes": "KXNFLGAME-26DEC20INDTEN-IND",
+    "no": "KXNFLGAME-26DEC20INDTEN-TEN"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-no-tb-1220",
+   "group": "NFL",
+   "question": "New Orleans Saints beat the Tampa Bay Buccaneers?",
+   "yes": "New Orleans Saints",
+   "no": "Tampa Bay Buccaneers",
+   "closesAt": 1797789600,
+   "poly": {
+    "eventId": "POLY-1515490",
+    "yes": "POLY-7626622-0",
+    "no": "POLY-7626622-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC20NOTB",
+    "yes": "KXNFLGAME-26DEC20NOTB-NO",
+    "no": "KXNFLGAME-26DEC20NOTB-TB"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-atl-was-1220",
+   "group": "NFL",
+   "question": "Atlanta Falcons beat the Washington Commanders?",
+   "yes": "Atlanta Falcons",
+   "no": "Washington Commanders",
+   "closesAt": 1797789600,
+   "poly": {
+    "eventId": "POLY-1515489",
+    "yes": "POLY-7626618-0",
+    "no": "POLY-7626618-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC20ATLWAS",
+    "yes": "KXNFLGAME-26DEC20ATLWAS-ATL",
+    "no": "KXNFLGAME-26DEC20ATLWAS-WAS"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-sf-kc-1227",
+   "group": "NFL",
+   "question": "San Francisco 49ers beat the Kansas City Chiefs?",
+   "yes": "San Francisco 49ers",
+   "no": "Kansas City Chiefs",
+   "closesAt": 1798406700,
+   "poly": {
+    "eventId": "POLY-1553214",
+    "yes": "POLY-7788292-0",
+    "no": "POLY-7788292-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC27SFKC",
+    "yes": "KXNFLGAME-26DEC27SFKC-SF",
+    "no": "KXNFLGAME-26DEC27SFKC-KC"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-hou-phi-1224",
+   "group": "NFL",
+   "question": "Houston Texans beat the Philadelphia Eagles?",
+   "yes": "Houston Texans",
+   "no": "Philadelphia Eagles",
+   "closesAt": 1798161300,
+   "poly": {
+    "eventId": "POLY-1538029",
+    "yes": "POLY-7718031-0",
+    "no": "POLY-7718031-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC24HOUPHI",
+    "yes": "KXNFLGAME-26DEC24HOUPHI-HOU",
+    "no": "KXNFLGAME-26DEC24HOUPHI-PHI"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-cin-ind-1226",
+   "group": "NFL",
+   "question": "Cincinnati Bengals beat the Indianapolis Colts?",
+   "yes": "Cincinnati Bengals",
+   "no": "Indianapolis Colts",
+   "closesAt": 1798347600,
+   "poly": {
+    "eventId": "POLY-1553218",
+    "yes": "POLY-7788306-0",
+    "no": "POLY-7788306-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC26CININD",
+    "yes": "KXNFLGAME-26DEC26CININD-CIN",
+    "no": "KXNFLGAME-26DEC26CININD-IND"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-gb-chi-1225",
+   "group": "NFL",
+   "question": "Green Bay Packers beat the Chicago Bears?",
+   "yes": "Green Bay Packers",
+   "no": "Chicago Bears",
+   "closesAt": 1798221600,
+   "poly": {
+    "eventId": "POLY-1543127",
+    "yes": "POLY-7739440-0",
+    "no": "POLY-7739440-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC25GBCHI",
+    "yes": "KXNFLGAME-26DEC25GBCHI-GB",
+    "no": "KXNFLGAME-26DEC25GBCHI-CHI"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-buf-den-1225",
+   "group": "NFL",
+   "question": "Buffalo Bills beat the Denver Broncos?",
+   "yes": "Buffalo Bills",
+   "no": "Denver Broncos",
+   "closesAt": 1798234200,
+   "poly": {
+    "eventId": "POLY-1543129",
+    "yes": "POLY-7739447-0",
+    "no": "POLY-7739447-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC25BUFDEN",
+    "yes": "KXNFLGAME-26DEC25BUFDEN-BUF",
+    "no": "KXNFLGAME-26DEC25BUFDEN-DEN"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-la-sea-1225",
+   "group": "NFL",
+   "question": "Los Angeles Rams beat the Seattle Seahawks?",
+   "yes": "Los Angeles Rams",
+   "no": "Seattle Seahawks",
+   "closesAt": 1798247700,
+   "poly": {
+    "eventId": "POLY-1543130",
+    "yes": "POLY-7739452-0",
+    "no": "POLY-7739452-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC25LARSEA",
+    "yes": "KXNFLGAME-26DEC25LARSEA-LAR",
+    "no": "KXNFLGAME-26DEC25LARSEA-SEA"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nfl-was-min-1226",
+   "group": "NFL",
+   "question": "Washington Commanders beat the Minnesota Vikings?",
+   "yes": "Washington Commanders",
+   "no": "Minnesota Vikings",
+   "closesAt": 1798347600,
+   "poly": {
+    "eventId": "POLY-1553219",
+    "yes": "POLY-7788307-0",
+    "no": "POLY-7788307-1"
+   },
+   "kalshi": {
+    "event": "KXNFLGAME-26DEC26WASMIN",
+    "yes": "KXNFLGAME-26DEC26WASMIN-WAS",
+    "no": "KXNFLGAME-26DEC26WASMIN-MIN"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png"
+  },
+  {
+   "id": "nhl-chi-ott-1218",
+   "group": "NHL",
+   "question": "Blackhawks beat the Senators?",
+   "yes": "Blackhawks",
+   "no": "Senators",
+   "closesAt": 1797616800,
+   "poly": {
+    "eventId": "POLY-1557584",
+    "yes": "POLY-7805474-0",
+    "no": "POLY-7805474-1"
+   },
+   "kalshi": {
+    "event": "KXNHLGAME-26DEC18CHIOTT",
+    "yes": "KXNHLGAME-26DEC18CHIOTT-CHI",
+    "no": "KXNHLGAME-26DEC18CHIOTT-OTT"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nhl-2027-champion-20260612185656162-9rCX2UxqNvUj.png"
+  },
+  {
+   "id": "nhl-nyi-las-1218",
+   "group": "NHL",
+   "question": "Islanders beat the Golden Knights?",
+   "yes": "Islanders",
+   "no": "Golden Knights",
+   "closesAt": 1797649200,
+   "poly": {
+    "eventId": "POLY-1557591",
+    "yes": "POLY-7805509-0",
+    "no": "POLY-7805509-1"
+   },
+   "kalshi": {
+    "event": "KXNHLGAME-26DEC18NYIVGK",
+    "yes": "KXNHLGAME-26DEC18NYIVGK-NYI",
+    "no": "KXNHLGAME-26DEC18NYIVGK-VGK"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nhl-2027-champion-20260612185656162-9rCX2UxqNvUj.png"
+  },
+  {
+   "id": "nhl-nsh-nyr-1218",
+   "group": "NHL",
+   "question": "Predators beat the Rangers?",
+   "yes": "Predators",
+   "no": "Rangers",
+   "closesAt": 1797638400,
+   "poly": {
+    "eventId": "POLY-1557587",
+    "yes": "POLY-7805489-0",
+    "no": "POLY-7805489-1"
+   },
+   "kalshi": {
+    "event": "KXNHLGAME-26DEC18NSHNYR",
+    "yes": "KXNHLGAME-26DEC18NSHNYR-NSH",
+    "no": "KXNHLGAME-26DEC18NSHNYR-NYR"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nhl-2027-champion-20260612185656162-9rCX2UxqNvUj.png"
+  },
+  {
+   "id": "nhl-sea-pit-1218",
+   "group": "NHL",
+   "question": "Kraken beat the Penguins?",
+   "yes": "Kraken",
+   "no": "Penguins",
+   "closesAt": 1797638400,
+   "poly": {
+    "eventId": "POLY-1557585",
+    "yes": "POLY-7805479-0",
+    "no": "POLY-7805479-1"
+   },
+   "kalshi": {
+    "event": "KXNHLGAME-26DEC18SEAPIT",
+    "yes": "KXNHLGAME-26DEC18SEAPIT-SEA",
+    "no": "KXNHLGAME-26DEC18SEAPIT-PIT"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nhl-2027-champion-20260612185656162-9rCX2UxqNvUj.png"
+  },
+  {
+   "id": "nhl-ana-min-1218",
+   "group": "NHL",
+   "question": "Ducks beat the Wild?",
+   "yes": "Ducks",
+   "no": "Wild",
+   "closesAt": 1797642000,
+   "poly": {
+    "eventId": "POLY-1557589",
+    "yes": "POLY-7805499-0",
+    "no": "POLY-7805499-1"
+   },
+   "kalshi": {
+    "event": "KXNHLGAME-26DEC18ANAMIN",
+    "yes": "KXNHLGAME-26DEC18ANAMIN-ANA",
+    "no": "KXNHLGAME-26DEC18ANAMIN-MIN"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nhl-2027-champion-20260612185656162-9rCX2UxqNvUj.png"
+  },
+  {
+   "id": "nhl-car-col-1218",
+   "group": "NHL",
+   "question": "Hurricanes beat the Avalanche?",
+   "yes": "Hurricanes",
+   "no": "Avalanche",
+   "closesAt": 1797645600,
+   "poly": {
+    "eventId": "POLY-1557590",
+    "yes": "POLY-7805504-0",
+    "no": "POLY-7805504-1"
+   },
+   "kalshi": {
+    "event": "KXNHLGAME-26DEC18CARCOL",
+    "yes": "KXNHLGAME-26DEC18CARCOL-CAR",
+    "no": "KXNHLGAME-26DEC18CARCOL-COL"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nhl-2027-champion-20260612185656162-9rCX2UxqNvUj.png"
+  },
+  {
+   "id": "nhl-det-phi-1218",
+   "group": "NHL",
+   "question": "Red Wings beat the Flyers?",
+   "yes": "Red Wings",
+   "no": "Flyers",
+   "closesAt": 1797638400,
+   "poly": {
+    "eventId": "POLY-1557586",
+    "yes": "POLY-7805484-0",
+    "no": "POLY-7805484-1"
+   },
+   "kalshi": {
+    "event": "KXNHLGAME-26DEC18DETPHI",
+    "yes": "KXNHLGAME-26DEC18DETPHI-DET",
+    "no": "KXNHLGAME-26DEC18DETPHI-PHI"
+   },
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nhl-2027-champion-20260612185656162-9rCX2UxqNvUj.png"
+  },
+  {
+   "id": "dem28-ossoff",
+   "group": "2028",
+   "question": "Jon Ossoff wins the 2028 Democratic nomination?",
+   "yes": "Yes",
+   "no": "No",
+   "closesAt": 1857168000,
+   "poly": {
+    "eventId": "POLY-30829",
+    "yes": "POLY-559661",
+    "no": "POLY-559661",
+    "noIsBuyNo": true
+   },
+   "kalshi": {
+    "event": "KXPRESNOMD-28",
+    "yes": "KXPRESNOMD-28-JOSS",
+    "no": "KXPRESNOMD-28-JOSS",
+    "noIsNo": true
+   }
+  },
+  {
+   "id": "dem28-newsom",
+   "group": "2028",
+   "question": "Gavin Newsom wins the 2028 Democratic nomination?",
+   "yes": "Yes",
+   "no": "No",
+   "closesAt": 1857168000,
+   "poly": {
+    "eventId": "POLY-30829",
+    "yes": "POLY-559652",
+    "no": "POLY-559652",
+    "noIsBuyNo": true
+   },
+   "kalshi": {
+    "event": "KXPRESNOMD-28",
+    "yes": "KXPRESNOMD-28-GN",
+    "no": "KXPRESNOMD-28-GN",
+    "noIsNo": true
+   }
+  },
+  {
+   "id": "dem28-buttigieg",
+   "group": "2028",
+   "question": "Pete Buttigieg wins the 2028 Democratic nomination?",
+   "yes": "Yes",
+   "no": "No",
+   "closesAt": 1857168000,
+   "poly": {
+    "eventId": "POLY-30829",
+    "yes": "POLY-559654",
+    "no": "POLY-559654",
+    "noIsBuyNo": true
+   },
+   "kalshi": {
+    "event": "KXPRESNOMD-28",
+    "yes": "KXPRESNOMD-28-PB",
+    "no": "KXPRESNOMD-28-PB",
+    "noIsNo": true
+   }
+  },
+  {
+   "id": "dem28-shapiro",
+   "group": "2028",
+   "question": "Josh Shapiro wins the 2028 Democratic nomination?",
+   "yes": "Yes",
+   "no": "No",
+   "closesAt": 1857168000,
+   "poly": {
+    "eventId": "POLY-30829",
+    "yes": "POLY-559655",
+    "no": "POLY-559655",
+    "noIsBuyNo": true
+   },
+   "kalshi": {
+    "event": "KXPRESNOMD-28",
+    "yes": "KXPRESNOMD-28-JS",
+    "no": "KXPRESNOMD-28-JS",
+    "noIsNo": true
+   }
+  },
+  {
+   "id": "dem28-warnock",
+   "group": "2028",
+   "question": "Raphael Warnock wins the 2028 Democratic nomination?",
+   "yes": "Yes",
+   "no": "No",
+   "closesAt": 1857168000,
+   "poly": {
+    "eventId": "POLY-30829",
+    "yes": "POLY-559664",
+    "no": "POLY-559664",
+    "noIsBuyNo": true
+   },
+   "kalshi": {
+    "event": "KXPRESNOMD-28",
+    "yes": "KXPRESNOMD-28-RW",
+    "no": "KXPRESNOMD-28-RW",
+    "noIsNo": true
+   }
+  },
+  {
+   "id": "dem28-harris",
+   "group": "2028",
+   "question": "Kamala Harris wins the 2028 Democratic nomination?",
+   "yes": "Yes",
+   "no": "No",
+   "closesAt": 1857168000,
+   "poly": {
+    "eventId": "POLY-30829",
+    "yes": "POLY-559658",
+    "no": "POLY-559658",
+    "noIsBuyNo": true
+   },
+   "kalshi": {
+    "event": "KXPRESNOMD-28",
+    "yes": "KXPRESNOMD-28-KH",
+    "no": "KXPRESNOMD-28-KH",
+    "noIsNo": true
+   }
+  },
+  {
+   "id": "dem28-pritzker",
+   "group": "2028",
+   "question": "J.B. Pritzker wins the 2028 Democratic nomination?",
+   "yes": "Yes",
+   "no": "No",
+   "closesAt": 1857168000,
+   "poly": {
+    "eventId": "POLY-30829",
+    "yes": "POLY-559663",
+    "no": "POLY-559663",
+    "noIsBuyNo": true
+   },
+   "kalshi": {
+    "event": "KXPRESNOMD-28",
+    "yes": "KXPRESNOMD-28-JBP",
+    "no": "KXPRESNOMD-28-JBP",
+    "noIsNo": true
+   }
+  },
+  {
+   "id": "dem28-beshear",
+   "group": "2028",
+   "question": "Andy Beshear wins the 2028 Democratic nomination?",
+   "yes": "Yes",
+   "no": "No",
+   "closesAt": 1857168000,
+   "poly": {
+    "eventId": "POLY-30829",
+    "yes": "POLY-559660",
+    "no": "POLY-559660",
+    "noIsBuyNo": true
+   },
+   "kalshi": {
+    "event": "KXPRESNOMD-28",
+    "yes": "KXPRESNOMD-28-AB",
+    "no": "KXPRESNOMD-28-AB",
+    "noIsNo": true
+   }
+  },
+  {
+   "id": "dem28-ocasiocortez",
+   "group": "2028",
+   "question": "Alexandria Ocasio-Cortez wins the 2028 Democratic nomination?",
+   "yes": "Yes",
+   "no": "No",
+   "closesAt": 1857168000,
+   "poly": {
+    "eventId": "POLY-30829",
+    "yes": "POLY-559653",
+    "no": "POLY-559653",
+    "noIsBuyNo": true
+   },
+   "kalshi": {
+    "event": "KXPRESNOMD-28",
+    "yes": "KXPRESNOMD-28-AOC",
+    "no": "KXPRESNOMD-28-AOC",
+    "noIsNo": true
+   }
+  },
+  {
+   "id": "fed-jan27-hold",
+   "group": "Fed",
+   "question": "Fed holds rates in January?",
+   "yes": "Yes",
+   "no": "No",
+   "closesAt": 1801112340,
+   "poly": {
+    "eventId": "POLY-770451",
+    "yes": "POLY-3215012",
+    "no": "POLY-3215012",
+    "noIsBuyNo": true
+   },
+   "kalshi": {
+    "event": "KXFEDDECISION-27JAN",
+    "yes": "KXFEDDECISION-27JAN-H0",
+    "no": "KXFEDDECISION-27JAN-H0",
+    "noIsNo": true
+   }
+  },
+  {
+   "id": "fed-jan27-hike25",
+   "group": "Fed",
+   "question": "Fed hikes 25 bps in January?",
+   "yes": "Yes",
+   "no": "No",
+   "closesAt": 1801112340,
+   "poly": {
+    "eventId": "POLY-770451",
+    "yes": "POLY-3215013",
+    "no": "POLY-3215013",
+    "noIsBuyNo": true
+   },
+   "kalshi": {
+    "event": "KXFEDDECISION-27JAN",
+    "yes": "KXFEDDECISION-27JAN-H25",
+    "no": "KXFEDDECISION-27JAN-H25",
+    "noIsNo": true
+   }
+  }
+ ]
+}

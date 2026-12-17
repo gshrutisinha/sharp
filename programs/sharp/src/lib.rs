@@ -76,3 +76,86 @@ pub mod sharp {
         ctx.accounts.delegate_pda(&ctx.accounts.payer, &[HUB_SEED], DelegateConfig { validator, ..Default::default() })?;
         Ok(())
     }
+
+    // ── Rollup, admin ─────────────────────────────────────────────
+
+    /// Open a market's private book. Only the keeper may read it.
+    pub fn open_book<'info>(ctx: Context<'info, Sealed<'info>>, market: String, close_ts: i64) -> Result<()> {
+        require_keys_eq!(ctx.accounts.signer.key(), ADMIN, SharpError::NotAdmin);
+        let id = market_bytes(&market)?;
+        let bump = expect_pda(&ctx.accounts.target, &[BOOK_SEED, &id])?;
+        let fresh = create_sealed(&ctx, &[BOOK_SEED, &id, &[bump]], BOOK_LEN as u32, ADMIN)?;
+        let target = ctx.accounts.target.to_account_info();
+        let mut data = target.try_borrow_mut_data()?;
+        let b: &mut Book = bytemuck::from_bytes_mut(&mut data[..BOOK_LEN]);
+        if fresh {
+            b.magic = BOOK_MAGIC;
+            b.market = id;
+            ctx.accounts.hub.load_mut()?.books += 1;
+        }
+        b.close_ts = close_ts;
+        Ok(())
+    }
+
+    /// Record which Polymarket result account (published by Jupiter) settles this book.
+    pub fn bind_result(ctx: Context<Keeper>, result_key: Pubkey) -> Result<()> {
+        require_keys_eq!(ctx.accounts.admin.key(), ADMIN, SharpError::NotAdmin);
+        let ai = ctx.accounts.book.to_account_info();
+        let mut data = ai.try_borrow_mut_data()?;
+        let b = book_mut(&ai, &mut data)?;
+        require!(b.status == OPEN, SharpError::AlreadySettled);
+        b.result_key = result_key.to_bytes();
+        Ok(())
+    }
+
+    /// Devnet only: copy a mainnet Polymarket result. The bound result key stays on the book
+    /// so anyone can check the outcome against mainnet. Mainnet builds settle with `settle`.
+    pub fn settle_mirror(ctx: Context<Keeper>, outcome: u8) -> Result<()> {
+        require!(!cfg!(feature = "mainnet"), SharpError::BadResult);
+        require_keys_eq!(ctx.accounts.admin.key(), ADMIN, SharpError::NotAdmin);
+        require!(outcome == YES || outcome == NO, SharpError::BadSide);
+        let ai = ctx.accounts.book.to_account_info();
+        let mut data = ai.try_borrow_mut_data()?;
+        let b = book_mut(&ai, &mut data)?;
+        require!(b.status == OPEN, SharpError::AlreadySettled);
+        require!(b.result_key != [0u8; 32], SharpError::BadResult);
+        b.status = SETTLED;
+        b.outcome = outcome;
+        b.mirrored = 1;
+        Ok(())
+    }
+
+    /// Devnet only: give the keeper's market-maker wallet test money to quote with.
+    pub fn credit(ctx: Context<Credit>, amount: u64) -> Result<()> {
+        require!(!cfg!(feature = "mainnet"), SharpError::NoRefill);
+        require_keys_eq!(ctx.accounts.admin.key(), ADMIN, SharpError::NotAdmin);
+        let ai = ctx.accounts.wallet.to_account_info();
+        let mut data = ai.try_borrow_mut_data()?;
+        let w = wallet_mut(&ai, &mut data)?;
+        require_keys_eq!(Pubkey::new_from_array(w.owner), ADMIN, SharpError::BadAccount);
+        w.balance += amount;
+        w.deposited += amount;
+        Ok(())
+    }
+
+    // ── Rollup, anyone ────────────────────────────────────────────
+
+    /// Settle from Polymarket's result account on Solana. Permissionless.
+    pub fn settle(ctx: Context<Settle>) -> Result<()> {
+        let r = &ctx.accounts.result;
+        require_keys_eq!(*r.owner, POLY_RESULT_PROGRAM, SharpError::BadResult);
+        let ai = ctx.accounts.book.to_account_info();
+        let mut data = ai.try_borrow_mut_data()?;
+        let b = book_mut(&ai, &mut data)?;
+        require!(b.status == OPEN, SharpError::AlreadySettled);
+        require!(b.result_key == r.key().to_bytes(), SharpError::BadResult);
+        let rd = r.try_borrow_data()?;
+        require!(rd.len() > POLY_RESULT_OUTCOME_AT && rd[..8] == POLY_RESULT_DISC, SharpError::NotResolved);
+        b.outcome = match rd[POLY_RESULT_OUTCOME_AT] {
+            1 => YES,
+            0 => NO,
+            _ => return err!(SharpError::NotResolved),
+        };
+        b.status = SETTLED;
+        Ok(())
+    }

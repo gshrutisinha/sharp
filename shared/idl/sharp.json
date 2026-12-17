@@ -1,0 +1,985 @@
+{
+  "address": "2gV8RwVyX9VbsUiBEPXyFuoyAhJdWdAYDoikoNiofEKW",
+  "metadata": {
+    "name": "sharp",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "SHARP: a prediction-market order book that matches bets privately inside a MagicBlock Private Ephemeral Rollup"
+  },
+  "instructions": [
+    {
+      "name": "bind_result",
+      "docs": [
+        "Record which Polymarket result account (published by Jupiter) settles this book."
+      ],
+      "discriminator": [
+        30,
+        245,
+        27,
+        63,
+        174,
+        236,
+        16,
+        68
+      ],
+      "accounts": [
+        {
+          "name": "book",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "result_key",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "cancel",
+      "discriminator": [
+        232,
+        219,
+        223,
+        41,
+        219,
+        236,
+        220,
+        190
+      ],
+      "accounts": [
+        {
+          "name": "hub",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  117,
+                  98
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "book",
+          "writable": true
+        },
+        {
+          "name": "wallet",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  97,
+                  108,
+                  108,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "order_id",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "credit",
+      "docs": [
+        "Devnet only: give the keeper's market-maker wallet test money to quote with."
+      ],
+      "discriminator": [
+        142,
+        77,
+        185,
+        18,
+        241,
+        32,
+        255,
+        252
+      ],
+      "accounts": [
+        {
+          "name": "wallet",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "delegate_hub",
+      "docs": [
+        "Hand the hub to the TEE. Any other validator could rewrite balances."
+      ],
+      "discriminator": [
+        193,
+        151,
+        116,
+        231,
+        75,
+        55,
+        100,
+        166
+      ],
+      "accounts": [
+        {
+          "name": "buffer_pda",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pda"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                24,
+                249,
+                36,
+                157,
+                125,
+                187,
+                45,
+                186,
+                103,
+                140,
+                109,
+                159,
+                129,
+                166,
+                132,
+                48,
+                126,
+                72,
+                31,
+                91,
+                234,
+                11,
+                73,
+                80,
+                117,
+                226,
+                20,
+                89,
+                162,
+                219,
+                67,
+                181
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_pda",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pda"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_pda",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pda"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "pda",
+          "writable": true
+        },
+        {
+          "name": "payer",
+          "signer": true
+        },
+        {
+          "name": "validator",
+          "optional": true
+        },
+        {
+          "name": "owner_program",
+          "address": "2gV8RwVyX9VbsUiBEPXyFuoyAhJdWdAYDoikoNiofEKW"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_hub",
+      "discriminator": [
+        127,
+        92,
+        145,
+        28,
+        142,
+        197,
+        124,
+        60
+      ],
+      "accounts": [
+        {
+          "name": "hub",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  117,
+                  98
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "prefund",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "open_book",
+      "docs": [
+        "Open a market's private book. Only the keeper may read it."
+      ],
+      "discriminator": [
+        179,
+        61,
+        78,
+        135,
+        182,
+        178,
+        205,
+        97
+      ],
+      "accounts": [
+        {
+          "name": "hub",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  117,
+                  98
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "target",
+          "writable": true
+        },
+        {
+          "name": "target_permission",
+          "writable": true
+        },
+        {
+          "name": "signer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "permission_program",
+          "address": "ACLseoPoyC3cBqoUtkbjZ4aDrkurZW86v19pXz2XQnp1"
+        },
+        {
+          "name": "ephemeral_vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "market",
+          "type": "string"
+        },
+        {
+          "name": "close_ts",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "open_wallet",
+      "docs": [
+        "Create the caller's private wallet. Devnet: starts with $1,000 of test money."
+      ],
+      "discriminator": [
+        201,
+        7,
+        112,
+        216,
+        203,
+        79,
+        88,
+        251
+      ],
+      "accounts": [
+        {
+          "name": "hub",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  117,
+                  98
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "target",
+          "writable": true
+        },
+        {
+          "name": "target_permission",
+          "writable": true
+        },
+        {
+          "name": "signer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "permission_program",
+          "address": "ACLseoPoyC3cBqoUtkbjZ4aDrkurZW86v19pXz2XQnp1"
+        },
+        {
+          "name": "ephemeral_vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "payout",
+      "docs": [
+        "Pay a wallet out of a settled book. Anyone may call it; paying twice pays nothing."
+      ],
+      "discriminator": [
+        149,
+        140,
+        194,
+        236,
+        174,
+        189,
+        6,
+        239
+      ],
+      "accounts": [
+        {
+          "name": "book",
+          "writable": true
+        },
+        {
+          "name": "wallet",
+          "writable": true
+        },
+        {
+          "name": "signer",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "place",
+      "docs": [
+        "Bet: buy `shares` of `side` (1 YES, 2 NO) at no more than `price` micro-dollars each.",
+        "Matches the best opposite orders first; the rest rests if `rest`, else is refunded."
+      ],
+      "discriminator": [
+        143,
+        53,
+        56,
+        40,
+        41,
+        16,
+        5,
+        75
+      ],
+      "accounts": [
+        {
+          "name": "hub",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  117,
+                  98
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "book",
+          "writable": true
+        },
+        {
+          "name": "wallet",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  97,
+                  108,
+                  108,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "side",
+          "type": "u8"
+        },
+        {
+          "name": "price",
+          "type": "u32"
+        },
+        {
+          "name": "shares",
+          "type": "u32"
+        },
+        {
+          "name": "rest",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "process_undelegation",
+      "discriminator": [
+        196,
+        28,
+        41,
+        206,
+        48,
+        37,
+        51,
+        167
+      ],
+      "accounts": [
+        {
+          "name": "base_account",
+          "writable": true
+        },
+        {
+          "name": "buffer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  110,
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  101,
+                  45,
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "base_account"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                181,
+                183,
+                0,
+                225,
+                242,
+                87,
+                58,
+                192,
+                204,
+                6,
+                34,
+                1,
+                52,
+                74,
+                207,
+                151,
+                184,
+                53,
+                6,
+                235,
+                140,
+                229,
+                25,
+                152,
+                204,
+                98,
+                126,
+                24,
+                147,
+                128,
+                167,
+                62
+              ]
+            }
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "account_seeds",
+          "type": {
+            "vec": "bytes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "refill",
+      "docs": [
+        "Devnet: top an empty wallet back up to $1,000 of test money."
+      ],
+      "discriminator": [
+        128,
+        207,
+        142,
+        11,
+        54,
+        232,
+        38,
+        201
+      ],
+      "accounts": [
+        {
+          "name": "wallet",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  97,
+                  108,
+                  108,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "settle",
+      "docs": [
+        "Settle from Polymarket's result account on Solana. Permissionless."
+      ],
+      "discriminator": [
+        175,
+        42,
+        185,
+        87,
+        144,
+        131,
+        102,
+        212
+      ],
+      "accounts": [
+        {
+          "name": "book",
+          "writable": true
+        },
+        {
+          "name": "result"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "settle_mirror",
+      "docs": [
+        "Devnet only: copy a mainnet Polymarket result. The bound result key stays on the book",
+        "so anyone can check the outcome against mainnet. Mainnet builds settle with `settle`."
+      ],
+      "discriminator": [
+        78,
+        218,
+        165,
+        177,
+        3,
+        97,
+        202,
+        228
+      ],
+      "accounts": [
+        {
+          "name": "book",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "outcome",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "sync",
+      "docs": [
+        "Bring a wallet's resting bets up to date with fills. Anyone may call it."
+      ],
+      "discriminator": [
+        4,
+        219,
+        40,
+        164,
+        21,
+        157,
+        189,
+        88
+      ],
+      "accounts": [
+        {
+          "name": "book",
+          "writable": true
+        },
+        {
+          "name": "wallet",
+          "writable": true
+        },
+        {
+          "name": "signer",
+          "signer": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Hub",
+      "discriminator": [
+        143,
+        189,
+        4,
+        120,
+        169,
+        234,
+        14,
+        125
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "BadAccount",
+      "msg": "Account is not the one expected"
+    },
+    {
+      "code": 6001,
+      "name": "NotAdmin",
+      "msg": "Only the SHARP keeper can do this"
+    },
+    {
+      "code": 6002,
+      "name": "BadMarket",
+      "msg": "Market id must be 1-32 characters"
+    },
+    {
+      "code": 6003,
+      "name": "MarketClosed",
+      "msg": "This market is closed for new bets"
+    },
+    {
+      "code": 6004,
+      "name": "BadSide",
+      "msg": "Side must be YES (1) or NO (2)"
+    },
+    {
+      "code": 6005,
+      "name": "BadPrice",
+      "msg": "Price must be between 0 and $1"
+    },
+    {
+      "code": 6006,
+      "name": "BadSize",
+      "msg": "Bet size is out of range"
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientBalance",
+      "msg": "Not enough balance"
+    },
+    {
+      "code": 6008,
+      "name": "BookFull",
+      "msg": "Order book is full"
+    },
+    {
+      "code": 6009,
+      "name": "TooManyBets",
+      "msg": "Wallet has too many open bets"
+    },
+    {
+      "code": 6010,
+      "name": "NoSuchOrder",
+      "msg": "No such resting order"
+    },
+    {
+      "code": 6011,
+      "name": "NotSettled",
+      "msg": "Market is not settled yet"
+    },
+    {
+      "code": 6012,
+      "name": "AlreadySettled",
+      "msg": "Market is already settled"
+    },
+    {
+      "code": 6013,
+      "name": "NothingFilled",
+      "msg": "Nothing matched and the order was not allowed to rest"
+    },
+    {
+      "code": 6014,
+      "name": "BadResult",
+      "msg": "Result account does not match this market"
+    },
+    {
+      "code": 6015,
+      "name": "NotResolved",
+      "msg": "Polymarket has not resolved this market yet"
+    },
+    {
+      "code": 6016,
+      "name": "NoRefill",
+      "msg": "Refills are only for empty wallets"
+    }
+  ],
+  "types": [
+    {
+      "name": "Hub",
+      "docs": [
+        "Delegated to the TEE. Pays rent for every ephemeral book and wallet."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "books",
+            "type": "u32"
+          },
+          {
+            "name": "wallets",
+            "type": "u32"
+          },
+          {
+            "name": "bets",
+            "type": "u64"
+          },
+          {
+            "name": "matched",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ]
+}

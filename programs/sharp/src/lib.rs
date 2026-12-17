@@ -253,3 +253,139 @@ pub fn expect_pda(target: &AccountInfo, seeds: &[&[u8]]) -> Result<u8> {
     require_keys_eq!(*target.key, key, SharpError::BadAccount);
     Ok(bump)
 }
+
+/// Create a private ephemeral account (paid by the hub) whose only reader is `reader`.
+/// Returns true if it was created now.
+fn create_sealed<'info>(ctx: &Context<'info, Sealed<'info>>, own_seeds: &[&[u8]], len: u32, reader: Pubkey) -> Result<bool> {
+    let a = &ctx.accounts;
+    let hub_seeds: &[&[u8]] = &[HUB_SEED, &[ctx.bumps.hub]];
+    let hub_ai = a.hub.to_account_info();
+    let target = a.target.to_account_info();
+    let vault = a.ephemeral_vault.to_account_info();
+    let fresh = target.data_is_empty();
+    if fresh {
+        EphemeralAccount::new(&hub_ai, &target, &vault).with_signer_seeds(&[hub_seeds, own_seeds]).create(len)?;
+    }
+    let perm = a.target_permission.to_account_info();
+    let (pk, _) = EphemeralPermission::find_pda(target.key);
+    require_keys_eq!(*perm.key, pk, SharpError::BadAccount);
+    if perm.data_is_empty() {
+        CreateEphemeralPermissionCpi {
+            payer: hub_ai,
+            permissioned_account: target,
+            permission: perm,
+            vault,
+            magic_program: a.magic_program.to_account_info(),
+            permission_program: a.permission_program.to_account_info(),
+            args: EphemeralMembersArgs {
+                is_private: true,
+                members: vec![Member { flags: AUTHORITY_FLAG | TX_LOGS_FLAG | TX_BALANCES_FLAG | TX_MESSAGE_FLAG, pubkey: reader }],
+            },
+        }
+        .invoke_signed(&[hub_seeds, own_seeds])?;
+    }
+    Ok(fresh)
+}
+
+// ── accounts ──────────────────────────────────────────────────────
+
+#[derive(Accounts)]
+pub struct InitHub<'info> {
+    #[account(init, payer = payer, space = 8 + core::mem::size_of::<Hub>(), seeds = [HUB_SEED], bump)]
+    pub hub: AccountLoader<'info, Hub>,
+    #[account(mut)]
+    pub payer: Signer<'info>,
+    pub system_program: Program<'info, System>,
+}
+
+#[delegate]
+#[derive(Accounts)]
+pub struct DelegateHub<'info> {
+    /// CHECK: the hub PDA, checked in the handler
+    #[account(mut, del)]
+    pub pda: UncheckedAccount<'info>,
+    pub payer: Signer<'info>,
+    /// CHECK: TEE validator identity
+    pub validator: Option<UncheckedAccount<'info>>,
+}
+
+/// Create a private ephemeral account (a book or a wallet) and its permission.
+#[derive(Accounts)]
+pub struct Sealed<'info> {
+    #[account(mut, seeds = [HUB_SEED], bump)]
+    pub hub: AccountLoader<'info, Hub>,
+    /// CHECK: expect_pda in the handler
+    #[account(mut)]
+    pub target: UncheckedAccount<'info>,
+    /// CHECK: checked against EphemeralPermission::find_pda
+    #[account(mut)]
+    pub target_permission: UncheckedAccount<'info>,
+    #[account(mut)]
+    pub signer: Signer<'info>,
+    /// CHECK: permission program
+    #[account(address = PERMISSION_PROGRAM_ID)]
+    pub permission_program: UncheckedAccount<'info>,
+    /// CHECK: ephemeral rent vault
+    #[account(mut, address = EPHEMERAL_VAULT_ID)]
+    pub ephemeral_vault: UncheckedAccount<'info>,
+    /// CHECK: magic program
+    #[account(address = MAGIC_PROGRAM_ID)]
+    pub magic_program: UncheckedAccount<'info>,
+}
+
+#[derive(Accounts)]
+pub struct Keeper<'info> {
+    /// CHECK: book_mut checks owner + magic
+    #[account(mut)]
+    pub book: UncheckedAccount<'info>,
+    pub admin: Signer<'info>,
+}
+
+#[derive(Accounts)]
+pub struct Credit<'info> {
+    /// CHECK: wallet_mut checks owner + magic; the handler checks it is the admin's
+    #[account(mut)]
+    pub wallet: UncheckedAccount<'info>,
+    pub admin: Signer<'info>,
+}
+
+#[derive(Accounts)]
+pub struct Settle<'info> {
+    /// CHECK: book_mut checks owner + magic
+    #[account(mut)]
+    pub book: UncheckedAccount<'info>,
+    /// CHECK: owner and key checked in the handler
+    pub result: UncheckedAccount<'info>,
+}
+
+#[derive(Accounts)]
+pub struct UserWallet<'info> {
+    /// CHECK: wallet_mut checks owner + magic; the handler checks it is the signer's
+    #[account(mut, seeds = [WALLET_SEED, owner.key().as_ref()], bump)]
+    pub wallet: UncheckedAccount<'info>,
+    pub owner: Signer<'info>,
+}
+
+#[derive(Accounts)]
+pub struct Trade<'info> {
+    #[account(mut, seeds = [HUB_SEED], bump)]
+    pub hub: AccountLoader<'info, Hub>,
+    /// CHECK: book_mut checks owner + magic
+    #[account(mut)]
+    pub book: UncheckedAccount<'info>,
+    /// CHECK: wallet_mut checks owner + magic; seeds tie it to the signer
+    #[account(mut, seeds = [WALLET_SEED, owner.key().as_ref()], bump)]
+    pub wallet: UncheckedAccount<'info>,
+    pub owner: Signer<'info>,
+}
+
+#[derive(Accounts)]
+pub struct Crank<'info> {
+    /// CHECK: book_mut checks owner + magic
+    #[account(mut)]
+    pub book: UncheckedAccount<'info>,
+    /// CHECK: wallet_mut checks owner + magic
+    #[account(mut)]
+    pub wallet: UncheckedAccount<'info>,
+    pub signer: Signer<'info>,
+}

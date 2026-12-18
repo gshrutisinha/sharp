@@ -118,3 +118,55 @@ export class SharpRouter {
     }
     await this.store.putHistory(this.history);
   }
+
+  /**
+   * Load the last 7 days of hourly prices from both venues into the chart history (once per market).
+   * Polymarket's history is its traded price, Kalshi's is the ask; both get each venue's fee added, like live prices.
+   */
+  async backfill(m: Market) {
+    const now = Math.floor(Date.now() / 1000);
+    const from = now - 7 * 86400;
+    const rows = new Map<number, Pt>();
+    const row = (t: number) => {
+      const h = Math.floor(t / 3600) * 3600;
+      if (!rows.has(h)) rows.set(h, [h, null, null, null, null, null, null]);
+      return rows.get(h)!;
+    };
+    let tokens = polyTokens.get(m.poly.yes);
+    if (!tokens) {
+      const pm = await getJson(`${JUP}/markets/${m.poly.yes}`, 1).catch(() => null);
+      if (pm?.clobTokenIds?.length === 2) polyTokens.set(m.poly.yes, (tokens = pm.clobTokenIds));
+    }
+    if (tokens) {
+      const d = await getJson(`https://data-api.polymarket.com/v2/prices-history?tokenId=${tokens[0]}&start=${from}&end=${now}&bucketSeconds=3600&limit=200`, 1).catch(() => null);
+      for (const x of d?.data ?? []) {
+        if (!(x.price > 0 && x.price < 1)) continue;
+        const r = row(x.timestamp);
+        r[2] = r4(allIn(x.price, "poly"));
+        // the NO side is the other half of the same market
+        if (m.poly.noIsBuyNo || m.poly.no === m.poly.yes) r[5] = r4(allIn(1 - x.price, "poly"));
+      }
+    }
+    const series = m.kalshi.yes.split("-")[0];
+    const k = await getJson(`${KALSHI}/series/${series}/markets/${m.kalshi.yes}/candlesticks?start_ts=${from}&end_ts=${now}&period_interval=60`, 1).catch(() => null);
+    for (const c of k?.candlesticks ?? []) {
+      const ask = Number(c.yes_ask?.close_dollars);
+      const bid = Number(c.yes_bid?.close_dollars);
+      const r = row(c.end_period_ts);
+      if (ask > 0 && ask < 1) r[3] = r4(allIn(ask, "kalshi"));
+      if (m.kalshi.noIsNo && bid > 0 && bid < 1) r[6] = r4(allIn(1 - bid, "kalshi"));
+    }
+    const existing = this.history[m.id] ?? [];
+    const first = existing[0]?.[0] ?? Infinity;
+    const old = [...rows.values()].filter((r) => r[0] < first - 600 && (r[2] !== null || r[3] !== null)).sort((a, b) => a[0] - b[0]);
+    this.history[m.id] = [...old, ...existing].slice(-this.maxHistory);
+    return old.length;
+  }
+
+  /** best yes all-in price over the last points, for sparklines */
+  spark(id: string) {
+    return (this.history[id] ?? []).slice(-48).map((p) => {
+      const xs = [p[1], p[2], p[3]].filter((x): x is number => x !== null);
+      return xs.length ? Math.min(...xs) : null;
+    });
+  }

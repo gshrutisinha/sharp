@@ -107,3 +107,105 @@ export function finishRefresh(markets: Market[], acc: Acc) {
   }
   lastRefresh = Date.now();
 }
+
+/** Node: the whole refresh in one go, paced under Jupiter's keyless rate limit. */
+export async function refreshTops(markets: Market[]) {
+  const { jobs, acc } = planRefresh(markets);
+  while (jobs.length) {
+    const j = jobs.shift()!;
+    try {
+      jobs.push(...(await runJob(j, acc, markets, jobs)));
+    } catch {
+      /* skip this page */
+    }
+    if (j.kind !== "kalshi") await sleep(2100);
+  }
+  finishRefresh(markets, acc);
+}
+
+export const exportTops = () => ({ at: lastRefresh, tops: [...tops.entries()] });
+export function importTops(d: { at: number; tops: [string, Tops][] } | undefined) {
+  if (!d) return;
+  for (const [k, v] of d.tops) tops.set(k, v);
+  lastRefresh = d.at;
+}
+
+/** Polymarket "fair" YES price: the middle of its YES and NO asks. */
+export function fairYes(t: Tops | undefined): number | undefined {
+  if (!t) return undefined;
+  const y = t.yes.poly ?? t.yes.kalshi;
+  const n = t.no.poly ?? t.no.kalshi;
+  if (y === undefined || n === undefined) return undefined;
+  return (y + (1 - n)) / 2;
+}
+
+// ── depth-aware quotes for one stake ──
+export interface RouteQuote {
+  venue: "sharp" | "polymarket" | "kalshi";
+  shares: number;
+  avgPrice: number; // before fees
+  fee: number; // dollars, total
+  total: number; // dollars spent
+  perShare: number; // all-in
+  executable: boolean;
+  note: string;
+}
+
+const bookCache = new Map<string, { at: number; data: any }>();
+async function cached(url: string, ttl = 15_000) {
+  const c = bookCache.get(url);
+  if (c && Date.now() - c.at < ttl) return c.data;
+  const data = await getJson(url);
+  bookCache.set(url, { at: Date.now(), data });
+  return data;
+}
+
+/** Spend `stake` dollars walking ask levels [price, size]: whole shares only. */
+export function walk(levels: [number, number][], stake: number, feeRate = 0, perShareFee?: (p: number) => number) {
+  let left = stake;
+  let shares = 0;
+  let spent = 0;
+  let fee = 0;
+  for (const [p, size] of levels.sort((a, b) => a[0] - b[0])) {
+    const unit = p + (perShareFee ? perShareFee(p) : p * feeRate);
+    const n = Math.min(size, Math.floor(left / unit + 1e-9));
+    if (n <= 0) break;
+    shares += n;
+    spent += n * p;
+    fee += n * (unit - p);
+    left -= n * unit;
+    if (n < size) break;
+  }
+  return { shares, spent, fee };
+}
+
+export async function polyQuote(m: Market, side: Side, stake: number): Promise<RouteQuote | null> {
+  // Jupiter's book: bids for YES and NO in cents. Buying YES fills against NO bids at 100 - p.
+  const marketId = side === "yes" ? m.poly.yes : m.poly.no;
+  const buyNoOfSame = side === "no" && m.poly.noIsBuyNo;
+  try {
+    const ob = await cached(`${JUP}/orderbook/${marketId}`);
+    const opposite: [number, number][] = (buyNoOfSame ? ob.yes : ob.no) ?? [];
+    const asks: [number, number][] = opposite.map(([c, s]: [number, number]) => [(100 - c) / 100, s]);
+    const w = walk(asks, stake, JUP_FEE);
+    if (!w.shares) return null;
+    const total = w.spent + w.fee;
+    return { venue: "polymarket", shares: w.shares, avgPrice: w.spent / w.shares, fee: w.fee, total, perShare: total / w.shares, executable: false, note: "Jupiter Predict · mainnet USDC · +2% fee" };
+  } catch {
+    return null;
+  }
+}
+
+/** Kalshi: top of book from the public events feed (its order-book endpoint needs auth).
+ *  Kalshi's fee is charged once per order: ceil(0.07 × contracts × p × (1 − p)) to the cent. */
+export function kalshiQuote(m: Market, side: Side, stake: number): RouteQuote | null {
+  const p = tops.get(m.id)?.[side].kalshi;
+  if (!p) return null;
+  const orderFee = (n: number) => Math.ceil(0.07 * n * p * (1 - p) * 100 - 1e-9) / 100;
+  let shares = Math.floor(stake / (p * (1 + 0.07 * (1 - p))) + 1e-9);
+  while (shares > 0 && shares * p + orderFee(shares) > stake + 1e-9) shares--;
+  if (!shares) return null;
+  const fee = orderFee(shares);
+  const total = shares * p + fee;
+  return { venue: "kalshi", shares, avgPrice: p, fee, total, perShare: total / shares, executable: false, note: "Kalshi via DFlow · top of book · needs a DFlow key" };
+}

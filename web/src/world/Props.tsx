@@ -243,3 +243,312 @@ export function VenueStations() {
     </group>
   );
 }
+
+// ---------- the result station ----------
+export function ResultStation({ name, shares }: { name: string; shares: number }) {
+  const flip = useRef<THREE.Group>(null);
+  useFrame(() => {
+    if (flip.current) flip.current.rotation.x = Math.PI * span(scroll.smooth, 0.83, 0.88);
+  });
+  const face = (g: CanvasRenderingContext2D, W: number, H: number, done: boolean) => {
+    g.fillStyle = "#1b1916";
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = "rgba(246,237,220,.6)";
+    g.font = `600 ${H * 0.07}px ${MONO}`;
+    g.textBaseline = "top";
+    g.fillText("POLYMARKET RESULT · READ FROM SOLANA", 50, 46);
+    g.fillStyle = "#f6eddc";
+    g.font = `600 ${H * 0.095}px ${SANS}`;
+    g.fillText(`${name} wins the 2028 nomination?  (example)`, 50, H * 0.2);
+    if (done) {
+      g.fillStyle = "#c6ff3a";
+      g.font = `800 ${H * 0.42}px ${SERIF}`;
+      g.fillText("YES", 46, H * 0.36);
+      g.fillStyle = "#f6eddc";
+      g.font = `600 ${H * 0.09}px ${MONO}`;
+      g.textAlign = "right";
+      g.fillText(`${shares} × $1 = $${shares}.00`, W - 50, H * 0.62);
+      g.fillStyle = "rgba(246,237,220,.5)";
+      g.font = `500 ${H * 0.06}px ${MONO}`;
+      g.fillText("paid automatically", W - 50, H * 0.76);
+    } else {
+      g.fillStyle = "rgba(246,237,220,.35)";
+      g.font = `700 ${H * 0.2}px ${MONO}`;
+      g.fillText("WAITING…", 46, H * 0.44);
+    }
+  };
+  return (
+    <group>
+      <Platform x0={100} x1={122} z={3.25} edge={4.85} />
+      <Canopy x0={101} x1={113} z={3.1} />
+      <Lamp position={[100.6, 0.84, 4.2]} />
+      <Lamp position={[121.4, 0.84, 4.2]} />
+      {/* result tower */}
+      <group position={[100.5, 0, 0.4]}>
+        {[-2.6, 2.6].map((x) => (
+          <mesh key={x} position={[x, 4, 0]} castShadow>
+            <boxGeometry args={[0.35, 8, 0.35]} />
+            <meshStandardMaterial color={DARK} />
+          </mesh>
+        ))}
+        <group ref={flip} position={[0, 7.3, 0.1]}>
+          <mesh castShadow>
+            <boxGeometry args={[6, 3.2, 0.2]} />
+            <meshStandardMaterial color="#1b1916" />
+          </mesh>
+          <Sign w={5.8} h={3} position={[0, 0, 0.11]} deps={["wait", name]} draw={(g, W, H) => face(g, W, H, false)} />
+          <Sign w={5.8} h={3} position={[0, 0, -0.11]} rotation={[Math.PI, 0, 0]} deps={["yes", name, shares]} draw={(g, W, H) => face(g, W, H, true)} />
+        </group>
+      </group>
+    </group>
+  );
+}
+
+// ---------- trains ----------
+const Wheel = ({ x, z, r }: { x: number; z: number; r: number }) => (
+  <group position={[x, r + 0.2, z]} userData={{ wheel: true }}>
+    <mesh rotation-x={Math.PI / 2} castShadow>
+      <cylinderGeometry args={[r, r, 0.14, 16]} />
+      <meshStandardMaterial color="#2a2622" metalness={0.5} roughness={0.5} />
+    </mesh>
+    <mesh position={[0, 0, z > 0 ? 0.08 : -0.08]} rotation-x={Math.PI / 2}>
+      <boxGeometry args={[r * 1.6, 0.03, 0.12]} />
+      <meshStandardMaterial color={PALETTE.lime} />
+    </mesh>
+  </group>
+);
+
+function Loco({ body = PALETTE.lime, cab = "#25302a" }: { body?: string; cab?: string }) {
+  return (
+    <group>
+      {[-1.15, 0.15, 1.35].flatMap((x) => [-0.67, 0.67].map((z) => <Wheel key={`${x}${z}`} x={x} z={z} r={0.42} />))}
+      <mesh position={[0, 0.98, 0]} castShadow>
+        <boxGeometry args={[4.1, 0.3, 1.25]} />
+        <meshStandardMaterial color="#26221e" />
+      </mesh>
+      <mesh position={[0.75, 1.68, 0]} rotation-z={Math.PI / 2} castShadow>
+        <cylinderGeometry args={[0.64, 0.64, 2.3, 24]} />
+        <meshStandardMaterial color={body} roughness={0.38} metalness={0.1} />
+      </mesh>
+      {[0.05, 0.75, 1.45].map((x) => (
+        <mesh key={x} position={[x, 1.68, 0]} rotation-z={Math.PI / 2}>
+          <cylinderGeometry args={[0.66, 0.66, 0.07, 24]} />
+          <meshStandardMaterial color="#26221e" />
+        </mesh>
+      ))}
+      <mesh position={[2.02, 1.68, 0]} rotation-z={Math.PI / 2} castShadow>
+        <cylinderGeometry args={[0.66, 0.66, 0.36, 24]} />
+        <meshStandardMaterial color="#26221e" roughness={0.6} />
+      </mesh>
+      <mesh position={[1.72, 2.55, 0]} castShadow>
+        <cylinderGeometry args={[0.24, 0.17, 0.78, 12]} />
+        <meshStandardMaterial color="#26221e" />
+      </mesh>
+      <mesh position={[0.85, 2.32, 0]} castShadow>
+        <sphereGeometry args={[0.3, 16, 10]} />
+        <meshStandardMaterial color="#d9b25a" metalness={0.6} roughness={0.3} />
+      </mesh>
+      <mesh position={[-1.05, 1.9, 0]} castShadow>
+        <boxGeometry args={[1.35, 1.55, 1.45]} />
+        <meshStandardMaterial color={cab} roughness={0.55} />
+      </mesh>
+      {[-0.735, 0.735].map((z) => (
+        <mesh key={z} position={[-1.0, 2.15, z]} rotation-y={z > 0 ? 0 : Math.PI}>
+          <planeGeometry args={[0.7, 0.55]} />
+          <meshBasicMaterial color={glow(1.6, 1.1, 0.55)} toneMapped={false} />
+        </mesh>
+      ))}
+      <RoundedBox args={[1.7, 0.16, 1.7]} radius={0.06} position={[-1.05, 2.74, 0]} castShadow>
+        <meshStandardMaterial color="#1d1a17" />
+      </RoundedBox>
+      <mesh position={[2.22, 0.98, 0]}>
+        <boxGeometry args={[0.16, 0.36, 1.45]} />
+        <meshStandardMaterial color={PALETTE.coral} />
+      </mesh>
+      <mesh position={[2.22, 1.95, 0]}>
+        <sphereGeometry args={[0.15, 12, 8]} />
+        <meshBasicMaterial color={glow(3.4, 2.9, 1.8)} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+function Wagon({ kind, name = "", shares = 0 }: { kind: "yes" | "no"; name?: string; shares?: number }) {
+  const yes = kind === "yes";
+  const tex = useCanvasTexture(
+    760,
+    200,
+    (g, W, H) => {
+      g.fillStyle = yes ? "#1d1a17" : "#fff3e4";
+      g.font = `800 ${H * 0.62}px ${SERIF}`;
+      g.textBaseline = "middle";
+      g.fillText(yes ? "YES" : "NO", 20, H * 0.52);
+      g.font = `600 ${H * 0.15}px ${MONO}`;
+      g.textAlign = "right";
+      g.fillText(yes ? `${name.split(" ").pop()!.toUpperCase()} · $10` : "SOMEONE ELSE", W - 20, H * 0.36);
+      g.globalAlpha = 0.65;
+      g.fillText(yes ? `${shares} SHARES` : "THE OTHER SIDE", W - 20, H * 0.66);
+    },
+    [kind, name, shares],
+  );
+  return (
+    <group>
+      {[-1.25, -0.6, 0.6, 1.25].flatMap((x) => [-0.62, 0.62].map((z) => <Wheel key={`${x}${z}`} x={x} z={z} r={0.32} />))}
+      <mesh position={[0, 0.9, 0]} castShadow>
+        <boxGeometry args={[3.8, 0.26, 1.2]} />
+        <meshStandardMaterial color="#26221e" />
+      </mesh>
+      <RoundedBox args={[3.7, 1.3, 1.5]} radius={0.12} position={[0, 1.72, 0]} castShadow receiveShadow>
+        <meshStandardMaterial color={yes ? "#f6eddc" : PALETTE.coral} roughness={0.55} />
+      </RoundedBox>
+      <mesh position={[0, 1.18, 0]}>
+        <boxGeometry args={[3.72, 0.14, 1.52]} />
+        <meshStandardMaterial color={yes ? PALETTE.lime : "#2a1f1a"} />
+      </mesh>
+      <RoundedBox args={[3.9, 0.18, 1.72]} radius={0.07} position={[0, 2.44, 0]} castShadow>
+        <meshStandardMaterial color="#2a2621" />
+      </RoundedBox>
+      {[0.76, -0.76].map((z) => (
+        <mesh key={z} position={[0, 1.84, z]} rotation-y={z > 0 ? 0 : Math.PI}>
+          <planeGeometry args={[3.2, 0.84]} />
+          <meshStandardMaterial map={tex} transparent roughness={0.6} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+const _p = new THREE.Vector3();
+const _t = new THREE.Vector3();
+function place(o: THREE.Object3D | null, u: number, flip = false) {
+  if (!o) return;
+  const uu = THREE.MathUtils.clamp(u, 0, 1);
+  MAIN.getPointAt(uu, _p);
+  MAIN.getTangentAt(uu, _t);
+  o.position.set(_p.x, 0, _p.z);
+  o.rotation.y = Math.atan2(-_t.z, _t.x) + (flip ? Math.PI : 0);
+}
+function spin(o: THREE.Object3D | null, a: number) {
+  o?.traverse((c) => {
+    if (c.userData.wheel) c.rotation.z = -a;
+  });
+}
+
+export function Trains({ name, shares }: { name: string; shares: number }) {
+  const loco = useRef<THREE.Group>(null);
+  const yes = useRef<THREE.Group>(null);
+  const no = useRef<THREE.Group>(null);
+  const noLoco = useRef<THREE.Group>(null);
+  const steam = useRef<THREE.Group>(null);
+  const last = useRef(0);
+  const puffs = useMemo(() => Array.from({ length: 34 }, () => ({ age: 99, x: 0, y: 0, z: 0, vx: 0 })), []);
+  const tex = puffTexture();
+  const chimney = new THREE.Vector3();
+  let acc = 0;
+
+  useFrame((_, dt) => {
+    const p = scroll.smooth;
+    const x = trainX(p);
+    const u = uAtX(x);
+    const gap = 4.25 / MAIN_LEN;
+    place(loco.current, u);
+    place(yes.current, u - gap);
+    const m = matched(p);
+    if (no.current) {
+      no.current.visible = m || (p > 0.36 && p < 0.62);
+      if (m) place(no.current, u - gap * 2);
+    }
+    if (noLoco.current) noLoco.current.visible = p > 0.36 && !m;
+    if (!m && p > 0.36) {
+      const nx = noTrainX(p);
+      place(noLoco.current, uAtX(nx), true);
+      place(no.current, uAtX(nx + 4.25), true);
+    }
+    spin(loco.current, x / 0.42);
+    spin(yes.current, x / 0.32);
+    spin(no.current, x / 0.32);
+    spin(noLoco.current, noTrainX(p) / 0.42);
+
+    // steam while moving
+    const speed = Math.abs(x - last.current) / Math.max(dt, 1e-3);
+    last.current = x;
+    acc += Math.min(speed, 30) * dt * 0.9 + dt * 0.6;
+    if (loco.current && (x < 70 || x > 90.8)) {
+      while (acc > 1) {
+        acc -= 1;
+        const f = puffs.find((q) => q.age > 2.4);
+        if (!f || !loco.current) break;
+        chimney.set(1.72, 3.0, 0);
+        loco.current.localToWorld(chimney);
+        Object.assign(f, { age: 0, x: chimney.x, y: chimney.y, z: chimney.z, vx: -Math.min(speed, 12) * 0.25 });
+      }
+    }
+    steam.current?.children.forEach((s, i) => {
+      const f = puffs[i];
+      f.age += dt;
+      const a = f.age;
+      s.visible = a < 2.4;
+      if (!s.visible) return;
+      s.position.set(f.x + f.vx * a + a * 0.4, f.y + a * 1.3, f.z - a * 0.3);
+      const k = 0.5 + a * 1.1;
+      s.scale.set(k, k, 1);
+      ((s as THREE.Sprite).material as THREE.SpriteMaterial).opacity = 0.75 * (1 - a / 2.4);
+    });
+  });
+
+  return (
+    <group>
+      <group ref={loco}>
+        <Loco />
+      </group>
+      <group ref={yes}>
+        <Wagon kind="yes" name={name} shares={shares} />
+      </group>
+      <group ref={no} visible={false}>
+        <Wagon kind="no" />
+      </group>
+      <group ref={noLoco} visible={false}>
+        <Loco body={PALETTE.coral} cab="#3a2a24" />
+      </group>
+      <group ref={steam}>
+        {puffs.map((_, i) => (
+          <sprite key={i} visible={false}>
+            <spriteMaterial map={tex} color="#fffaf2" transparent depthWrite={false} />
+          </sprite>
+        ))}
+      </group>
+    </group>
+  );
+}
+
+// ---------- payout coins (scroll-driven, so scrolling back reverses them) ----------
+export function Coins() {
+  const g = useRef<THREE.Group>(null);
+  const seeds = useMemo(() => Array.from({ length: 36 }, (_, i) => ({ vx: (Math.sin(i * 12.9) * 0.5 + 0.5) * 5 - 1, vz: Math.cos(i * 7.1) * 1.6, vy: 6 + (Math.sin(i * 3.3) * 0.5 + 0.5) * 4, d: (i % 6) * 0.03 })), []);
+  useFrame(() => {
+    const p = scroll.smooth;
+    const vis = p > 0.86;
+    if (!g.current) return;
+    g.current.visible = vis;
+    if (!vis) return;
+    const ox = trainX(p) - 4.25;
+    g.current.children.forEach((c, i) => {
+      const s = seeds[i];
+      const t = Math.max(0, span(p, 0.86 + s.d, 0.96 + s.d) * 1.5);
+      const y = Math.max(0.95, 2.6 + s.vy * t - 9 * t * t);
+      c.position.set(ox + s.vx * t, y, 6 + s.vz * t);
+      c.rotation.set(t * 9 + i, t * 5, y <= 0.95 ? Math.PI / 2 : t * 7);
+      c.visible = t > 0;
+    });
+  });
+  return (
+    <group ref={g} visible={false}>
+      {seeds.map((_, i) => (
+        <mesh key={i} castShadow>
+          <cylinderGeometry args={[0.26, 0.26, 0.06, 20]} />
+          <meshStandardMaterial color="#f0c44c" metalness={0.75} roughness={0.25} emissive="#5a4000" emissiveIntensity={0.3} />
+        </mesh>
+      ))}
+    </group>
+  );
+}

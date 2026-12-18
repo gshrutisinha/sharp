@@ -1,0 +1,41 @@
+:root {
+  --ink: #0b0c0e;
+  --ink-2: #111317;
+  --ink-3: #1a1c21;
+  --line: #24272d;
+  --paper: #edeae2;
+  --mute: #8c8f96;
+  --mute-2: #5d6068;
+  --lime: #c6ff3a;
+  --coral: #ff6a4d;
+  --poly: #8c93ff;
+  --kalshi: #33d6b0;
+  --sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --pad: clamp(20px, 5vw, 72px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--lime); color: var(--ink); }
+
+
+/* logo (shared by the landing page and the app) */
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo-word {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 100, "opsz" 72;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}

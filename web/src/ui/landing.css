@@ -1,0 +1,286 @@
+/* SHARP landing: a golden-hour model railway. Warm ink on a bright world. */
+.lp {
+  --serif: "Fraunces", Georgia, serif;
+  --body: "Hanken Grotesk", system-ui, sans-serif;
+  --l-ink: #1d1a17;
+  --l-ink-2: #3d342c;
+  --l-cream: #fbf4e8;
+  --l-lime: #c6ff3a;
+  --l-coral: #ef6a4c;
+  --l-poly: #5c62e8;
+  --l-kalshi: #1f9e7e;
+  --l-glass: rgba(255, 248, 238, 0.74);
+  --l-line: rgba(60, 40, 20, 0.12);
+  color: var(--l-ink);
+  font-family: var(--body);
+  background: #f6caa2;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* ---------- the world ---------- */
+.lp-world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  transition: filter 0.4s ease;
+}
+.lp-world-wait {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #7f9cd2 0%, #b9c2e0 30%, #f7bd92 62%, #f3d2a7 70%, #8aa05a 72%, #6d8b46 100%);
+}
+.lp-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 238, 218, 0.18) 0%, rgba(255, 238, 218, 0) 14%);
+}
+.lp-journey {
+  height: 1300vh;
+  position: relative;
+  z-index: 0;
+}
+
+/* ---------- nav ---------- */
+.lp-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(18px, 4vw, 56px);
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+}
+.lp-nav.solid {
+  background: rgba(255, 244, 230, 0.28);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 var(--l-line);
+}
+.lp-logo .logo-word {
+  font-size: 28px;
+}
+.lp-nav nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 30px);
+  font-weight: 500;
+  font-size: 15px;
+}
+.lp-nav nav a:not(.lp-btn) {
+  opacity: 0.78;
+  transition: opacity 0.2s;
+}
+.lp-nav nav a:not(.lp-btn):hover {
+  opacity: 1;
+}
+
+/* ---------- buttons ---------- */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, background 0.25s;
+  will-change: transform;
+}
+.lp-btn:hover {
+  transform: translateY(-2px);
+}
+.lp-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.lp-btn:focus-visible,
+.lp a:focus-visible {
+  outline: 2px solid var(--l-ink);
+  outline-offset: 3px;
+}
+.lp-btn.lime {
+  background: var(--l-lime);
+  color: var(--l-ink);
+  box-shadow: 0 10px 28px -10px rgba(110, 150, 0, 0.7), inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+}
+.lp-btn.ink {
+  background: var(--l-ink);
+  color: var(--l-cream);
+}
+.lp-btn.glass {
+  background: var(--l-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px var(--l-line);
+}
+.lp-btn.sm {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+.lp-btn.big {
+  height: 60px;
+  padding: 0 34px;
+  font-size: 18px;
+}
+
+/* ---------- story chapters (fixed layer) ---------- */
+.lp-story {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.ch {
+  position: absolute;
+  left: clamp(20px, 5.5vw, 88px);
+  top: calc(50% + 34px);
+  translate: 0 -50%;
+  width: min(560px, 44vw);
+  pointer-events: none;
+  visibility: hidden;
+  --dx: -56px;
+  transition: visibility 0s linear 0.45s;
+}
+.ch.right {
+  --dx: 56px;
+}
+.ch.on {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+/* lines slide in from the chapter's own side, one after another, and leave fast */
+.ch > *,
+.ch::before {
+  opacity: 0;
+  transform: translate3d(var(--dx), 0, 0);
+  transition: opacity 0.28s ease, transform 0.35s ease;
+}
+.ch.on > *,
+.ch.on::before {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ch.on > :nth-child(1) { transition-delay: 0.02s; }
+.ch.on > :nth-child(2) { transition-delay: 0.07s; }
+.ch.on > :nth-child(3) { transition-delay: 0.14s; }
+.ch.on > :nth-child(4) { transition-delay: 0.21s; }
+.ch.on > :nth-child(5) { transition-delay: 0.28s; }
+.lp-hero-tick {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+.lp-hero-tick.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch > *, .ch::before, .ch.on > *, .ch.on::before { transform: none !important; transition: opacity 0.2s !important; }
+}
+.ch.right {
+  left: auto;
+  right: clamp(20px, 5.5vw, 88px);
+}
+/* a soft cream glow behind each block keeps the text readable over the scene */
+.ch::before {
+  content: "";
+  position: absolute;
+  inset: -12% -16%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(255, 243, 228, 0.92) 0%, rgba(255, 243, 228, 0.78) 55%, rgba(255, 243, 228, 0) 100%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.ch.hero {
+  width: min(640px, 52vw);
+  margin-top: -3vh;
+  max-height: calc(100vh - 170px);
+}
+@media (max-height: 700px) {
+  .ch.hero .kicker { display: none; }
+  .ch.hero { margin-top: -1vh; }
+  .lp h1 { font-size: clamp(40px, 11vh, 96px); }
+  .ch.hero .lede { font-size: 15.5px; max-width: 52ch; }
+}
+@media (max-height: 760px) {
+  .ch p:not(.kicker):not(.card-foot) { margin-top: 14px; }
+  .cta { margin-top: 20px; }
+  .card { margin-top: 16px; }
+  .gaps-row, .rt { padding-top: 7px; padding-bottom: 7px; }
+}
+.kicker {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--l-ink-2);
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kicker i {
+  font-style: normal;
+  background: var(--l-ink);
+  color: var(--l-lime);
+  border-radius: 999px;
+  padding: 3px 9px;
+  letter-spacing: 0.06em;
+}
+.lp h1,
+.lp h2 {
+  font-family: var(--serif);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+  text-wrap: balance;
+}
+.lp h1 {
+  font-size: clamp(46px, min(7vw, 12.5vh), 112px);
+  line-height: 0.93;
+}
+.lp h1 em {
+  font-style: italic;
+  font-weight: 600;
+  background: linear-gradient(transparent 62%, rgba(198, 255, 58, 0.85) 62%, rgba(198, 255, 58, 0.85) 90%, transparent 90%);
+  padding: 0 0.06em;
+}
+.lp h2 {
+  font-size: clamp(36px, min(4.8vw, 8.4vh), 72px);
+  line-height: 0.98;
+}
+.ch p:not(.kicker):not(.card-foot) {
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.5;
+  color: #2b241e;
+  font-weight: 500;
+  margin: 22px 0 0;
+  max-width: 42ch;
+}
+.ch.hero .lede {
+  font-size: clamp(17px, 1.35vw, 20px);
+}
+.cta {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}

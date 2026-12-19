@@ -223,3 +223,204 @@ export default function Landing() {
         </Suspense>
       </div>
       <div className="lp-shade" aria-hidden="true" />
+
+      <header className={`lp-nav ${solid ? "solid" : ""}`}>
+        <a href="#top" className="lp-logo" aria-label="SHARP home">
+          <Logo size={34} />
+        </a>
+        <nav>
+          <a href="#how">How it works</a>
+          <a href="#judges">For judges</a>
+          <a className="lp-btn ink sm" href={APP_URL}>
+            Open the app
+          </a>
+        </nav>
+      </header>
+
+      {/* the journey is tall and empty: the story is drawn in the fixed layer */}
+      <div className="lp-journey" ref={journey} id="top" />
+
+      <div className="lp-story">
+        <section className="ch hero on" ref={ch(0)}>
+          <p className="kicker">Prediction market router · Solana</p>
+          <h1>
+            The cheapest way
+            <br />
+            into any bet.
+            <br />
+            <em>Kept private.</em>
+          </h1>
+          <p className="lede">SHARP checks Polymarket, Kalshi and other SHARP users, then buys your bet wherever it's cheapest. No one else can see what you bet.</p>
+          <div className="cta">
+            <a className="lp-btn lime" href={APP_URL}>
+              Place a bet
+            </a>
+            <a className="lp-btn glass" href="#how">
+              See how it works ↓
+            </a>
+          </div>
+        </section>
+
+        <section className="ch right" ref={ch(1)}>
+          <p className="kicker">
+            <i>01</i> The problem
+          </p>
+          <h2>Same bet. Different price.</h2>
+          <p>Polymarket and Kalshi often price the same outcome differently. Most people check one and overpay.</p>
+          <GapTable pairs={pairs} />
+        </section>
+
+        <section className="ch" ref={ch(2)}>
+          <p className="kicker">
+            <i>02</i> The junction
+          </p>
+          <h2>The cheapest route wins.</h2>
+          <p>SHARP prices every route with fees included and takes the cheapest. When that's Polymarket or Kalshi, it tells you.</p>
+          <Routes prices={prices} />
+        </section>
+
+        <section className="ch right" ref={ch(3)}>
+          <p className="kicker">
+            <i>03</i> The match
+          </p>
+          <h2>Matched in private.</h2>
+          <p>You want YES, someone wants NO. You're matched inside MagicBlock's private rollup in under a second, with no fee.</p>
+          <div className="chips">
+            <span>
+              <b>~0.5 s</b> to match
+            </span>
+            <span>
+              <b>$0</b> fee
+            </span>
+            <span>
+              <b>0</b> popups
+            </span>
+          </div>
+        </section>
+
+        <section className="ch" ref={ch(4)}>
+          <p className="kicker">
+            <i>04</i> Nobody sees it
+          </p>
+          <h2>Not even we can see it.</h2>
+          <p>Your balance and bets sit in a sealed enclave that only your key can open. Anyone else who asks gets nothing.</p>
+          <div className="card peek">
+            <div className="peek-top">
+              <span className="peek-dot" /> a stranger asks the enclave for your wallet
+            </div>
+            <div className="peek-row">
+              <span>Balance</span>
+              <b>hidden</b>
+            </div>
+            <div className="peek-row">
+              <span>Bets</span>
+              <b>hidden</b>
+            </div>
+            <div className="peek-row">
+              <span>On a public explorer</span>
+              <b>nothing</b>
+            </div>
+          </div>
+        </section>
+
+        <section className="ch right" ref={ch(5)}>
+          <p className="kicker">
+            <i>05</i> Payout
+          </p>
+          <h2>Paid by the real result.</h2>
+          <p>When Polymarket settles, the result lands on Solana. SHARP reads it and pays you. Nothing to claim.</p>
+          <div className="card sum">
+            <span>{prices.name.split(" ").pop()} wins</span>
+            <span className="op">→</span>
+            <span>{Math.floor(10 / prices.sharp)} × $1</span>
+            <span className="op">=</span>
+            <b>${Math.floor(10 / prices.sharp).toFixed(2)}</b>
+          </div>
+        </section>
+      </div>
+
+      <div className="lp-hero-tick on" ref={ch(6)}>
+        <Ticker pairs={pairs} live={live} />
+      </div>
+
+      <div className="lp-rail" ref={rail} aria-hidden="true">
+        <div className="rail-line">
+          <span className="rail-dot" ref={dot} />
+        </div>
+        {STOPS.map((s) => (
+          <span key={s.label} className="rail-stop" style={{ left: `${(s.p / 0.86) * 100}%` }}>
+            {s.label}
+          </span>
+        ))}
+      </div>
+
+      <section className="lp-judges" id="judges">
+        <div className="j-in">
+          <p className="kicker">
+            <i>60s</i> For judges
+          </p>
+          <h2>Check it in a minute.</h2>
+          <ol>
+            <li>
+              <b>Open the app</b> and open your private wallet: $1,000 in test dollars, no wallet popup. Pick any question and SHARP prices all three routes for your stake.
+            </li>
+            <li>
+              <b>Bet against yourself.</b> Open <code>/app?account=b</code> in a second tab, post a YES with "Wait for a match", then take the NO in the first tab. They match inside MagicBlock's private rollup.
+            </li>
+            <li>
+              <b>Take an outside price.</b> Search "Harris": where Polymarket is cheaper, "Buy on Polymarket" fills at its live price. On devnet a desk takes the other side; on mainnet it's a Jupiter order.
+            </li>
+            <li>
+              <b>Try to peek.</b> On Balance, "Try to read my wallet as a stranger" asks the enclave with a random key and gets nothing back.
+            </li>
+          </ol>
+          <div className="built">
+            {["MagicBlock Private Ephemeral Rollup", "Intel TDX", "Jupiter Predict", "Kalshi · DFlow", "Solana devnet"].map((x) => (
+              <span key={x}>{x}</span>
+            ))}
+          </div>
+          <a className="lp-btn lime big" href={APP_URL}>
+            Open the app
+          </a>
+        </div>
+      </section>
+
+      <footer className="lp-foot">
+        <div className="f-row">
+          <div className="f-brand">
+            <Mark size={38} />
+            <p>
+              Every bet at the best price.
+              <br />
+              Nobody sees it.
+            </p>
+          </div>
+          <div className="f-cols">
+            <div>
+              <h4>Product</h4>
+              <a href={APP_URL}>Open the app</a>
+              <a href="#how">How it works</a>
+              <a href="#judges">For judges</a>
+            </div>
+            <div>
+              <h4>Built on</h4>
+              <a href="https://magicblock.gg" target="_blank" rel="noreferrer">
+                MagicBlock
+              </a>
+              <a href="https://jup.ag" target="_blank" rel="noreferrer">
+                Jupiter
+              </a>
+              <a href="https://solana.com" target="_blank" rel="noreferrer">
+                Solana
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="f-word" aria-hidden="true">
+          sharp
+        </div>
+        <p className="f-legal">Built for MagicBlock Solana Blitz v11. Devnet build with test dollars. Not affiliated with Polymarket, Kalshi, Jupiter or DFlow. Prices may be delayed.</p>
+      </footer>
+    </div>
+  );
+}

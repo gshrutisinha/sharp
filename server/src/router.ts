@@ -170,3 +170,34 @@ export class SharpRouter {
       return xs.length ? Math.min(...xs) : null;
     });
   }
+
+  // ---- venue desk (devnet stand-in for Polymarket / Kalshi execution) ----
+  // The user rests an order in SHARP's book at the venue's live all-in price. The desk checks that price
+  // against a fresh venue quote and takes the other side, so the bet fills exactly as it would on the
+  // venue. On mainnet this step is a Jupiter Predict order (Polymarket) or a DFlow order (Kalshi).
+  private async routeToVenue(body: any) {
+    const m = this.byId().get(String(body.market));
+    const side = body.side as Side;
+    const venue = body.venue as "polymarket" | "kalshi";
+    const user = new PublicKey(String(body.user)).toBase58();
+    const orderId = Number(body.orderId);
+    if (!m || (side !== "yes" && side !== "no") || (venue !== "polymarket" && venue !== "kalshi") || !Number.isInteger(orderId)) throw new Error("market, side, venue, user and orderId are required");
+    const [book] = await this.client.fetchBooks([m.id]);
+    if (!book || book.status !== "open") throw new Error("this market is not open");
+    const o = book.orders.find((x) => x.id === orderId && x.owner === user && x.side === (side === "yes" ? YES : NO));
+    if (!o || o.shares <= o.filled) throw new Error("order not found in the book (already filled or cancelled?)");
+    const left = o.shares - o.filled;
+    const stake = (left * o.price) / ONE;
+    const q = venue === "polymarket" ? await polyQuote(m, side, stake * 1.05) : kalshiQuote(m, side, stake * 1.05);
+    if (!q) throw new Error(`${venue} has no price for this side right now`);
+    if (o.price / ONE + 0.0015 < q.perShare) throw new Error(`${venue} moved to $${q.perShare.toFixed(3)}; try again`);
+    const t0 = Date.now();
+    const opp = side === "yes" ? NO : YES;
+    await this.client.sendEr([this.client.placeIx(m.id, opp, ONE - o.price, left, false), this.client.syncIx(m.id, new PublicKey(user))]);
+    const r: Routed = { venue, market: m.id, orderId, shares: left, perShare: o.price / ONE, fee: q.fee * (left / q.shares), venueMarket: venue === "polymarket" ? (side === "yes" ? m.poly.yes : m.poly.no) : side === "yes" ? m.kalshi.yes : m.kalshi.no, at: Date.now() };
+    (this.routed[user] ??= []).unshift(r);
+    this.routed[user] = this.routed[user].slice(0, 64);
+    await this.store.put("routed", this.routed);
+    this.keeper.log(`desk: ${venue} fill ${left} ${side} ${m.id} @ $${r.perShare.toFixed(3)}`);
+    return { ...r, ms: Date.now() - t0, mainnet: venue === "polymarket" ? `Jupiter Predict order on ${r.venueMarket}, paid in USDC` : `DFlow order on Kalshi ${r.venueMarket}` };
+  }

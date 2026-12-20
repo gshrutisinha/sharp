@@ -1,0 +1,13 @@
+{
+  // SHARP router + keeper on Cloudflare: one Durable Object runs the keeper and the price refresh
+  // on an alarm loop and serves /api. The site (Vercel) proxies /api here.
+  "name": "sharp-router",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": { "bindings": [{ "name": "ROUTER", "class_name": "RouterDO" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RouterDO"] }],
+  // keeps the alarm loop alive if it ever stops
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "observability": { "enabled": true }
+}

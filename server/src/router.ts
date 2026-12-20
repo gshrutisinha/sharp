@@ -201,3 +201,60 @@ export class SharpRouter {
     this.keeper.log(`desk: ${venue} fill ${left} ${side} ${m.id} @ $${r.perShare.toFixed(3)}`);
     return { ...r, ms: Date.now() - t0, mainnet: venue === "polymarket" ? `Jupiter Predict order on ${r.venueMarket}, paid in USDC` : `DFlow order on Kalshi ${r.venueMarket}` };
   }
+
+  /** the HTTP API, independent of the server it runs in */
+  async handle(method: string, url: URL, body: () => Promise<any>): Promise<Reply> {
+    const p = url.pathname;
+    try {
+      if (p === "/api/markets") {
+        const now = Date.now() / 1000;
+        const list = this.markets.filter((m) => m.closesAt > now - 3 * 86400 || this.keeper.books.get(m.id)?.status === "open").map((m) => ({ ...this.marketView(m), spark: this.spark(m.id) }));
+        return { status: 200, body: { updatedAt: lastRefresh, markets: list } };
+      }
+      if (p === "/api/quote") {
+        const m = this.byId().get(url.searchParams.get("market") ?? "");
+        const side = url.searchParams.get("side") as Side;
+        const stake = Number(url.searchParams.get("stake"));
+        const user = url.searchParams.get("user") ?? undefined;
+        if (!m || (side !== "yes" && side !== "no") || !(stake > 0 && stake <= 100_000)) return { status: 400, body: { error: "market, side (yes|no) and stake are required" } };
+        const b = this.keeper.books.get(m.id);
+        const routes = [sharpQuote(b, side, stake, user), await polyQuote(m, side, stake), kalshiQuote(m, side, stake)].filter(Boolean) as RouteQuote[];
+        routes.sort((a, c) => c.shares - a.shares || a.total - c.total);
+        return { status: 200, body: { market: m.id, side, stake, routes, best: routes[0]?.venue ?? null } };
+      }
+      if (p === "/api/activity") {
+        const ids = this.byId();
+        return { status: 200, body: this.keeper.activity.map((a) => ({ ...a, question: ids.get(a.market)?.question, label: a.side === "yes" ? ids.get(a.market)?.yes : ids.get(a.market)?.no })) };
+      }
+      if (p === "/api/stats") {
+        const hub = await this.client.base.getAccountInfo(hubPda()).catch(() => null);
+        let volume = 0;
+        let open = 0;
+        for (const b of this.keeper.books.values()) {
+          volume += b.volume;
+          if (b.status === "open") open++;
+        }
+        return { status: 200, body: { books: this.keeper.books.size, openBooks: open, matchedShares: volume, markets: this.markets.length, hub: hubPda().toBase58(), hubDelegated: !!hub, pricesAt: lastRefresh } };
+      }
+      if (p === "/api/route" && method === "POST") {
+        const b = await body();
+        const run = this.deskBusy.then(() => this.routeToVenue(b));
+        this.deskBusy = run.catch(() => undefined);
+        try {
+          return { status: 200, body: await run };
+        } catch (e: any) {
+          return { status: 400, body: { error: e.message } };
+        }
+      }
+      if (p === "/api/routed") return { status: 200, body: this.routed[url.searchParams.get("user") ?? ""] ?? [] };
+      if (p === "/api/history") {
+        const id = url.searchParams.get("market") ?? "";
+        return { status: 200, body: { market: id, points: this.history[id] ?? [] } };
+      }
+      if (p === "/api/health") return { status: 200, body: { ok: true, pricesAt: lastRefresh, books: this.keeper.books.size } };
+      return { status: 404, body: { error: "not found" } };
+    } catch (e: any) {
+      return { status: 500, body: { error: e.message } };
+    }
+  }
+}

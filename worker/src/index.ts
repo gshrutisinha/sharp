@@ -90,3 +90,48 @@ export class RouterDO extends DurableObject<Env> {
     await this.ctx.storage.put("backfilled", [...this.backfilled]);
     if (n) await this.router.store.putHistory(this.router.history);
   }
+
+  private async priceJob() {
+    if (!this.acc) {
+      if (Date.now() - lastRefresh < REFRESH_EVERY_MS) return lastRefresh ? this.backfillOne() : undefined;
+      const plan = planRefresh(this.router.markets);
+      this.jobs = plan.jobs;
+      this.acc = plan.acc;
+    }
+    if (++this.slot % 3 === 0) return this.backfillOne();
+    const job = this.jobs.shift();
+    if (job) {
+      try {
+        this.jobs.push(...(await runJob(job, this.acc, this.router.markets, this.jobs)));
+      } catch (e: any) {
+        this.router.keeper.log(`price job: ${e.message}`);
+      }
+    }
+    if (!this.jobs.length) {
+      finishRefresh(this.router.markets, this.acc);
+      this.acc = null;
+      await this.ctx.storage.put("tops", exportTops());
+      await this.router.recordHistory();
+    }
+  }
+
+  async fetch(req: Request): Promise<Response> {
+    if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 500);
+    const r = await this.router.handle(req.method, new URL(req.url), () => req.json());
+    return Response.json(r.body, { status: r.status, headers: { ...cors(this.env), "cache-control": "no-store" } });
+  }
+}
+
+const stub = (env: Env) => env.ROUTER.get(env.ROUTER.idFromName("main"));
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const url = new URL(req.url);
+    if (req.method === "OPTIONS") return new Response(null, { headers: cors(env) });
+    if (url.pathname.startsWith("/api/")) return stub(env).fetch(req);
+    return new Response("SHARP router. See /api/health", { headers: cors(env) });
+  },
+  async scheduled(_e: ScheduledController, env: Env) {
+    await stub(env).fetch("https://sharp/api/health");
+  },
+} satisfies ExportedHandler<Env>;

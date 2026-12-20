@@ -78,3 +78,90 @@ flowchart LR
     KP -- verify result --> SOL
     RT --- H
 ```
+
+| Part | Where | What it does |
+|---|---|---|
+| `programs/sharp` | Anchor program, runs in the rollup | Order books, private wallets, matching, settlement, payouts |
+| `shared/chain.ts` | Used by app, router and scripts | TEE auth, transaction sending, error decoding, account decoders |
+| `server/src` | Router + keeper (shared code) | Market catalog, live venue prices, quotes, venue desk, keeper |
+| `worker/` | Cloudflare Durable Object | Runs the router and keeper 24/7, one small job per alarm |
+| `web/` | Vite + React + three.js | Landing page at `/`, app at `/app` |
+
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## How SHARP uses MagicBlock
+
+- **Private Ephemeral Rollup.** Books and wallets are created inside the TEE rollup as ephemeral accounts (`EphemeralAccount::new(...).create(len)`), so they never exist on the base layer and every trade runs at rollup speed. Wallet opens take about 0.5 s and matches about 0.5 s, measured from the browser.
+- **Private permissions.** Each account gets an `EphemeralMembers` permission with `is_private: true`. A wallet's only member is its owner; a book's only member is the keeper. Anyone else reading through the TEE RPC gets nothing back, and the app demonstrates this live.
+- **TEE auth.** Every client gets an auth token from the TEE endpoint by signing a challenge, then sends transactions with no fee payer balance needed. Bets never need a wallet popup.
+- **Delegated hub.** A global hub account is delegated to the TEE validator and counts books, wallets, bets and matches.
+- **Private Payments (mainnet plan).** Real balances would be funded with USDC through MagicBlock Private Payments, so deposits don't link a public wallet to bets either.
+
+## Try it (60 seconds)
+
+1. Open the app and choose **Use a practice wallet**: a devnet test wallet made in your browser, with $1,000 in test dollars. A devnet wallet such as Phantom works the same way: sign one message and the same SHARP account opens on any device.
+2. Pick any market. The ticket prices SHARP, Polymarket and Kalshi for your stake and marks the best. Buy: it matches in under a second.
+3. **Bet against yourself:** open `/app?account=b` in a second tab, place a resting YES ("Wait for a SHARP match"), then take the NO in the first tab. Tab B's bet turns to "Matched" by itself.
+4. **Take an outside price:** find a side marked "on Polymarket" and buy. Anything SHARP's book can do cheaper fills there first; the rest fills at Polymarket's live price. My bets shows the split.
+5. **Try to peek:** on Wallet, press "Read my wallet as a stranger". The enclave refuses.
+
+## Run it locally
+
+Requirements: Node 20+, Rust with Solana's `cargo build-sbf` (SBPF v3 for devnet).
+
+```bash
+npm install && (cd web && npm install) && (cd worker && npm install)
+
+cargo test -p sharp --lib        # order-book unit tests (engine.rs)
+npx tsx scripts/e2e.ts           # 22 checks on devnet's private rollup: privacy, match, cancel, settle, payout
+npx tsx scripts/settle-test.ts   # settles a book from a real, already-resolved Polymarket market
+
+cd web && npx vite               # landing on :5200, app on :5200/app
+                                 # /api goes to the deployed router; set SHARP_API=http://127.0.0.1:8787 to use a local one
+npx tsx server/src/main.ts       # optional: local router + keeper on :8787 (needs the keeper key)
+```
+
+Rebuild the market list: `npx tsx server/src/catalog.ts` (writes `shared/markets.json`).
+
+### Deploy
+
+| What | How |
+|---|---|
+| Program | `scripts/deploy.sh` builds with `--arch v3`, deploys, verifies the on-chain bytes and copies the IDL to `shared/idl/` |
+| Hub and books | `npx tsx scripts/admin.ts hub` once; the keeper opens books for new markets by itself |
+| Router + keeper | `cd worker && npx wrangler secret put ADMIN_KEY && npx wrangler deploy` |
+| Site | Static build of `web/` (`npx vite build`), with `/api/*` proxied to the Worker |
+
+## Devnet today, mainnet next
+
+| | Devnet build (this repo) | Mainnet |
+|---|---|---|
+| Money | $1,000 test dollars per wallet | USDC funded through MagicBlock Private Payments |
+| SHARP vs SHARP | Real matching in the private rollup | Same |
+| Polymarket / Kalshi cheaper | A "venue desk" fills the bet at that venue's live all-in price | A real Jupiter Predict order (Polymarket) or a DFlow order (Kalshi, needs a DFlow key) |
+| Settlement | Devnet can't read mainnet accounts, so the keeper checks the mainnet result account (owner, address, outcome byte) and copies the outcome with `settle_mirror`; the account address stays on the book for anyone to check | `settle` reads the result account directly |
+| Instant liquidity | A devnet "house maker" (the keeper's wallet) quotes both sides just inside Polymarket's price | Real users and venue routing |
+
+What the keeper can and can't do: it reads order books (it has to, to match and settle) and it never sees wallets.
+
+## Repository
+
+```
+programs/sharp/src
+  engine.rs      order book: place, sync, cancel, payout (+ unit tests)
+  lib.rs         instructions, ephemeral accounts, permissions, settlement
+  state.rs       account layouts
+shared/          chain client, IDL, market catalog
+server/src       catalog, quotes, keeper, router (shared by Node and the Worker)
+worker/          Cloudflare Durable Object that runs the router + keeper
+web/src
+  world/         three.js landing world
+  ui/            landing page, logo
+  app/           the app: markets, market page + ticket, my bets, wallet, charts
+scripts/         deploy, admin, end-to-end and settlement tests
+docs/            architecture notes
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE). Not affiliated with Polymarket, Kalshi, Jupiter or DFlow.
